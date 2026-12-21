@@ -1,0 +1,642 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>夏目友人帐 · 夏日四联立绘</title>
+  <style>
+    * {box-sizing:border-box}
+    :root {color-scheme:light; background:#fff; color:#5A3E2B; font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+    body {margin:0}
+    main {width:min(100%,1600px,calc((100svh - 88px)*16/9));margin:0 auto}
+    #summer-sheet {display:block;width:100%;height:auto;background:#FFFFFF}
+    nav {display:flex;justify-content:center;align-items:center;gap:9px;flex-wrap:wrap;
+      padding:16px 12px 24px;border-top:1px solid #eee8df;background:white}
+    button {font-weight:500;line-height:1.4;font-family:inherit;font-size:14px;display:inline-flex;align-items:center;gap:9px;
+      color:inherit;background:#fffdf9;border:1px solid #e5d9ca;padding:10px 15px;border-radius:30px;cursor:pointer;
+      transition:background .14s,border-color .14s}
+    button small {font-size:11px;letter-spacing:.06em;font-variant-numeric:tabular-nums;color:#986c43}
+    button svg {width:15px;height:15px;flex:none}
+    button:hover {background:#f9f0e1;border-color:#bda583}
+    button:focus-visible {outline:3px solid #87D3F8;outline-offset:3px}
+    button.all {background:#5A3E2B;color:#fff;border-color:#5A3E2B}
+    button.all:hover {background:#79583d}
+    output {position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+    @media (max-width:840px),(max-height:520px) {main{width:100%} nav{gap:7px}button{font-size:13px;padding:9px 12px}}
+    @media (max-width:540px) {nav{display:grid;grid-template-columns:repeat(2, minmax(0,1fr));padding-inline:14px}
+       button{justify-content:center;gap:5px;padding:10px 4px}button.all{grid-column:1/-1}}
+    @media print {nav,output{display:none}main{width:100%}@page{size:landscape;margin:0}}
+  </style>
+</head>
+<body>
+<main>
+<svg xmlns="http://www.w3.org/2000/svg" id="summer-sheet" width="1600" height="900" viewBox="0 0 1600 900"
+     role="img" aria-label="夏目友人帐夏日四联立绘" fill="none" stroke="#5A3E2B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+<title>夏目友人帐 · 夏日四联立绘</title>
+<desc>夏目和猫咪老师在夏天摇扇乘凉、看苹果糖、捧小水妖和舔冰棒。</desc>
+
+<defs>
+  <!-- 共享色板，同一色板用于四套衣服、头发和猫咪 -->
+  <linearGradient id="hair" x1=".23" y1="0" x2=".65" y2="1">
+    <stop stop-color="#EAD1A6"/><stop offset=".45" stop-color="#D9B682"/><stop offset=".87" stop-color="#C29B65"/><stop offset="1" stop-color="#B8925C"/>
+  </linearGradient>
+  <linearGradient id="silk" x2=".2" y2="1">
+    <stop stop-color="#FAE6C1"/><stop offset=".43" stop-color="#EAD1A6"/><stop offset="1" stop-color="#D9B682"/>
+  </linearGradient>
+  <linearGradient id="locks" x2=".2" y2="1">
+    <stop stop-color="#D9B682"/><stop offset=".65" stop-color="#B8925C"/><stop offset="1" stop-color="#946D45"/>
+  </linearGradient>
+  <radialGradient id="skin" cx=".54" cy=".62" r=".62">
+    <stop stop-color="#FFF0DC"/><stop offset=".62" stop-color="#FFE7D1"/><stop offset="1" stop-color="#F0CBB0"/>
+  </radialGradient>
+  <radialGradient id="flush">
+    <stop stop-color="#F7B2A3" stop-opacity=".78"/><stop offset="1" stop-color="#F7B2A3" stop-opacity="0"/>
+  </radialGradient>
+  <linearGradient id="amber" x2="0" y2="1">
+    <stop stop-color="#543421"/><stop offset=".47" stop-color="#8B5A2B"/><stop offset="1" stop-color="#EDBB5D"/>
+  </linearGradient>
+  <linearGradient id="cloth" x1="0" y1=".1" x2=".94" y2=".78">
+    <stop stop-color="#BDD4E6"/><stop offset=".47" stop-color="#DCEBF5"/><stop offset=".75" stop-color="#ECF7FC"/><stop offset="1" stop-color="#CBDFEE"/>
+  </linearGradient>
+  <linearGradient id="khaki" x2=".52" y2=".93">
+    <stop stop-color="#B69E80"/><stop offset=".49" stop-color="#E4D2B7"/><stop offset="1" stop-color="#CBB799"/>
+  </linearGradient>
+  <linearGradient id="leather" x1="0" y1=".1" x2=".8" y2=".9">
+    <stop stop-color="#704526"/><stop offset=".38" stop-color="#B48652"/><stop offset=".73" stop-color="#8C6239"/><stop offset="1" stop-color="#714727"/>
+  </linearGradient>
+  <radialGradient id="milk" cx=".43" cy=".33" r=".69">
+    <stop stop-color="#FFFFFF"/><stop offset=".63" stop-color="#FFFDF9"/><stop offset="1" stop-color="#EAE6E1"/>
+  </radialGradient>
+  <linearGradient id="plain" x1="0" y1=".12" x2=".86" y2="1">
+    <stop stop-color="#FFFFFF"/><stop offset=".72" stop-color="#FFFFFF"/><stop offset="1" stop-color="#EAE6E1"/>
+  </linearGradient>
+  <radialGradient id="gold" cx=".35" cy=".26" r=".78">
+    <stop stop-color="#FFEE9E"/><stop offset=".52" stop-color="#EBC14D"/><stop offset="1" stop-color="#CF832E"/>
+  </radialGradient>
+  <linearGradient id="straw" x2=".23" y2=".97">
+    <stop stop-color="#FFF0B6"/><stop offset=".5" stop-color="#E8C97E"/><stop offset="1" stop-color="#BC8547"/>
+  </linearGradient>
+  <linearGradient id="brim" x2=".16" y2="1">
+    <stop stop-color="#AE733C"/><stop offset=".51" stop-color="#D5A85A"/><stop offset="1" stop-color="#F2DB94"/>
+  </linearGradient>
+  <radialGradient id="paper" cx=".35" cy=".34" r=".76">
+    <stop stop-color="#FFFCED"/><stop offset=".82" stop-color="#F3E7CC"/><stop offset="1" stop-color="#DFC995"/>
+  </radialGradient>
+  <radialGradient id="syrup" cx=".35" cy=".31" r=".73">
+    <stop stop-color="#FF8550"/><stop offset=".36" stop-color="#EF4A31"/><stop offset=".62" stop-color="#D93829"/><stop offset=".9" stop-color="#A61D25"/><stop offset="1" stop-color="#E64232"/>
+  </radialGradient>
+  <radialGradient id="water" cx=".39" cy=".22" r=".76">
+    <stop stop-color="#F0FDFF"/><stop offset=".47" stop-color="#B2E7FD"/><stop offset=".79" stop-color="#87D3F8"/><stop offset="1" stop-color="#55ABD9"/>
+  </radialGradient>
+  <linearGradient id="ice" x2="1" y2=".3">
+    <stop stop-color="#CEFAFF"/><stop offset=".64" stop-color="#8FD3F4"/><stop offset="1" stop-color="#57A9D6"/>
+  </linearGradient>
+  <filter id="water-halo" x="-100%" y="-100%" width="300%" height="300%" color-interpolation-filters="sRGB">
+    <feGaussianBlur stdDeviation="11"/>
+  </filter>
+
+  <!-- 头部以颏下为 (0,0)，眼神和嘴型独立放置 -->
+  <g id="head">
+    <path fill="url(#locks)" d="M-99-97 C-107-44-77-30-76-16 C-70-23-71-29-71-33 C-67-23-50-17-48-6 C-44-10-44-19-46-25 C-38-12-22-10-18-2 C-18-7-18-11-20-17 C15-6 53-16 74-28 C79-29 81-24 81-22 C85-32 87-42 85-46 C94-42 94-38 96-33 C105-47 101-74 96-97 C81-162-79-158-99-97Z"/>
+    <path fill="url(#skin)" d="M-74-75 C-93-91-102-60-84-46 C-79-41-72-39-65-39 C-48-13-23-4 8 0 C28 3 38 1 53-7 C75-18 91-30 90-53 C89-76 89-88 90-105 C90-151 52-180 6-181 C-46-181-82-143-74-75Z"/>
+    <path fill="#F0CBB0" stroke="none" d="M-71-73 C-57-56-47-47-40-42 C-45-53-46-62-42-70 C-30-87-2-98 13-130 C15-111 9-101 8-97 C22-110 29-122 31-134 C49-127 64-94 63-86 C68-93 66-100 67-105 C80-96 88-74 89-65 C97-143 49-186-10-177 C-65-166-95-123-71-73Z"/>
+    <path fill="#F7B2A3" opacity=".62" stroke="none" d="M-79-72 C-89-75-90-60-82-54 C-77-51-73-52-73-56 C-79-60-79-64-79-72Z"/>
+    <path fill="none" opacity=".52" d="M-87-62 C-87-76-77-76-73-61 M-78-61 C-83-61-82-55-77-54"/>
+    <g stroke="none">
+      <ellipse fill="url(#flush)" cx="-25" cy="-42" rx="27" ry="16"/>
+      <ellipse fill="url(#flush)" cx="72" cy="-43" rx="18" ry="14"/>
+      <path fill="#D27D6D" opacity=".7" d="M-36-40C-34-44-31-46-31-46C-31-44-34-40-36-40 M-29-40C-28-43-25-46-24-46C-24-44-28-40-29-40 M-22-40C-21-43-18-45-17-45C-18-43-20-40-22-40 M69-40C70-44 73-46 74-46C73-43 70-40 69-40 M75-41C77-44 79-46 80-46C79-43 76-41 75-41"/>
+      <path fill="#F0CBB0" d="M39-48C42-55 46-50 45-48C44-46 39-46 39-48"/>
+      <ellipse cx="43" cy="-47.8" rx="1.2" ry="1.7" fill="#5A3E2B"/>
+    </g>
+    <path fill="url(#hair)" d="M-17-199 C5-214 28-204 46-198 C66-197 74-184 98-187 C92-181 83-179 73-180 C104-165 102-129 119-113 C111-115 108-119 104-124 C108-107 105-84 111-75 C103-82 101-89 100-94 C103-79 95-60 96-50 C90-56 87-68 86-75 C85-69 82-64 79-61 C82-76 79-94 69-107 C73-96 69-86 66-82 C67-113 42-133 27-148 C28-128 16-111 5-104 C10-113 13-121 13-129 C-1-104-28-99-42-69 C-42-62-42-53-37-44 C-51-51-57-62-60-74 C-60-67-59-63-57-57 C-73-66-75-84-83-79 C-94-75-94-58-83-49 C-96-53-101-65-104-79 C-107-74-107-69-106-61 C-113-73-113-90-111-102 C-113-97-119-92-125-90 C-112-105-114-128-104-149 C-93-173-76-184-59-189 C-48-198-34-203-17-199Z"/>
+    <g stroke="none">
+      <path fill="#B8925C" d="M-108-117C-105-104-104-97-104-90C-96-119-91-124-87-135C-88-110-81-90-75-81C-75-91-71-103-69-109C-68-90-64-78-60-73C-54-56-46-51-41-49C-51-69-44-100-31-121C-43-111-51-103-53-89C-53-128-32-169-18-179C-48-169-79-126-80-106C-80-116-90-137-81-161C-91-147-103-131-108-117Z"/>
+      <path fill="#B8925C" opacity=".85" d="M-39-82 C-31-106 1-124 14-158 C14-148 10-135 8-128 C16-135 23-152 23-160 C30-144 11-115 10-113 C16-120 24-128 27-151 C50-136 63-109 66-96 C62-124 48-142 44-151 C62-136 74-116 76-112 C76-119 73-126 71-129 C87-118 95-94 92-71 C98-87 97-106 94-120 C99-111 102-99 104-92 C103-103 101-130 91-141 C64-170 39-180 15-179 C-8-172-33-113-39-82"/>
+      <path fill="url(#silk)" d="M-103-142 C-89-171-74-175-63-179 C-70-174-81-160-83-151 C-58-186-27-196-12-189 C-31-187-48-173-59-156 C-37-178-15-187-3-181 C-27-176-46-155-62-123 C-61-139-53-150-51-154 C-64-143-68-131-72-125 C-74-132-72-142-68-150 C-87-132-91-121-97-116 C-95-127-92-132-90-136 C-94-135-100-129-104-124Z"/>
+      <path fill="url(#silk)" d="M-5-194 C21-204 54-192 72-176 C60-181 53-182 46-182 C71-172 84-156 94-136 C83-151 67-159 62-160 C73-150 79-137 82-126 C72-138 56-151 51-153 C56-145 60-138 61-134 C50-144 41-157 31-163 C33-157 32-154 32-154 C22-166 17-172 5-176 C14-184 26-179 34-178 C22-189 6-190 2-185 C-2-188-2-192-5-194Z"/>
+      <path fill="#FFF1D1" opacity=".88" d="M-94-139C-92-146-86-151-82-155C-84-149-86-143-94-139 M-77-134C-75-141-71-145-68-147C-69-143-74-136-77-134 M-63-136C-58-149-53-150-49-152C-53-147-55-141-55-139C-52-143-49-144-47-145C-52-134-58-129-61-127C-60-131-58-136-57-137Z M-37-136C-33-145-27-147-24-148C-28-144-28-139-37-136 M-23-144C-19-149-15-150-14-150C-16-146-20-142-24-140Z M49-155C54-153 61-146 64-140C58-143 52-148 49-155 M68-145C77-140 81-130 81-130C75-134 68-137 68-145 M84-143C90-139 94-132 94-127C89-130 84-138 84-143"/>
+      <path fill="#89623D" d="M-10-183 C-40-194-81-136-77-90 C-73-133-40-186-10-183 M-14-189C-33-203-56-187-65-178C-52-188-31-199-14-189 M-41-71C-49-102-33-140-22-152C-35-131-44-90-41-71 M-59-66C-70-103-56-135-49-143C-54-128-65-101-59-66 M3-183C13-200 28-188 32-184C21-190 11-191 3-183 M14-177C33-189 56-165 69-153C54-165 34-183 14-177 M98-98 C97-125 81-152 78-154C91-130 94-118 98-98 M27-144 C27-150 24-156 22-158C29-154 34-148 35-141Z"/>
+    </g>
+    <path stroke="none" fill="#75503B" d="M-32-92C-25-101-6-104 8-96C-9-100-20-98-32-92 M48-99C56-106 73-106 80-99C67-102 59-103 48-99Z"/>
+  </g>
+  <g id="eye">
+    <path fill="#FFFFFF" stroke="none" d="M-21-3 C-15-21 15-21 20-2 C19 13 10 17 1 17 C-13 16-19 11-21-3Z"/>
+    <path fill="url(#amber)" d="M-9-10 C-2-20 12-17 14-6 C16 3 12 14 7 15 C3 16-3 16-6 14 C-12 10-13-4-9-10Z"/>
+    <g stroke="none">
+      <ellipse cx="2" cy="-2" rx="5" ry="10" fill="#50331F"/>
+      <path fill="#FFDD83" d="M-7 6C-4 7-3 12 4 10C6 10 9 8 10 7C9 14 4 14 0 14C-4 14-6 12-7 6"/>
+      <path fill="#5A3E2B" d="M-24 0C-21-19-3-24 11-17C17-14 21-7 21-2C12-17-9-18-21 2Z M-21-8C-17-18-4-23 8-19C-7-21-14-15-21-8"/>
+      <ellipse fill="white" cx="-6" cy="-7.5" rx="4.3" ry="4.8"/>
+      <circle fill="white" cx="9" cy="4" r="2.6"/>
+      <circle fill="#FFF3D8" cx="-3" cy="9" r="1.5"/>
+    </g>
+  </g>
+  <g id="gaze">
+    <use href="#eye" transform="translate(-10 -67)"/>
+    <use href="#eye" transform="translate(61 -68) scale(.87 .96)"/>
+  </g>
+  <g id="smile">
+    <path fill="none" d="M12-25C16-22 19-21 23-21 M29-21C33-21 37-22 40-25"/>
+  </g>
+  <g id="laugh">
+    <path fill="#AF5548" d="M11-29 C18-32 37-33 41-30 C42-26 36-17 27-17 C19-17 13-21 11-29Z"/>
+    <path fill="#F69287" stroke="none" d="M15-24C22-28 32-28 38-26C34-17 22-15 15-24"/>
+  </g>
+
+  <!-- 上衣零点为颈窝。衣襟、口袋、袖口、纽扣均使用局部坐标。 -->
+  <g id="neck">
+    <path fill="url(#skin)" d="M-21-19 C-19-6-19 10-27 22 C-11 48 15 45 28 22 C19 12 18-5 19-18Z"/>
+    <path fill="#F0CBB0" stroke="none" d="M-18-12C-16 0-17 9-19 13C-7 12 12 15 21 23C18 15 17-1 18-12Z"/>
+  </g>
+  <g id="button">
+    <ellipse rx="2.7" ry="3.3" fill="white" stroke="none"/>
+    <path stroke="none" fill="#5A3E2B" opacity=".8" fill-rule="evenodd" d="M0-4C5-4 5 4 0 4C-5 4-5-4 0-4M0-2.6C-2.6-2.6-2.6 2.6 0 2.6C2.6 2.6 2.6-2.6 0-2.6"/>
+  </g>
+  <g id="shirt">
+    <path fill="url(#plain)" d="M-31 20C-17 15 10 14 27 19C48 55 37 90 46 141C26 150-19 155-45 145C-34 107-53 41-31 20Z"/>
+    <use href="#neck"/>
+    <path fill="#FFFDFC" d="M-26 24C-11 39 11 39 27 23C32 58 29 100 45 140C28 153-19 151-41 145C-31 105-45 66-26 24Z"/>
+    <g stroke="none">
+      <path fill="#E5E3E4" d="M-25 29C-21 53-8 66-12 96C-6 103 8 102 18 90C10 112-9 119-17 119C-6 127 10 129 24 118C12 132-5 136-26 130C-17 142 7 145 28 140C9 150-16 148-36 143Z"/>
+      <path fill="#E0D9D9" d="M-22 30C-10 43 13 43 23 30C13 46-8 49-22 30 M36 121 C29 133 13 136 8 137C24 137 41 133 36 121"/>
+    </g>
+    <path fill="url(#cloth)" d="M-27 3 C-41 12-62 17-65 37 C-67 62-57 80-59 98 C-60 118-66 132-70 146 C-54 155-37 161-17 160 C-12 127-7 71-11 48 C-14 29-20 16-27 3Z"/>
+    <path fill="url(#cloth)" d="M20 4 C33 13 49 15 57 29 C62 46 54 78 56 95 C58 117 65 135 65 145 C60 151 49 156 41 158 C37 124 34 84 32 66 C30 43 28 21 20 4Z"/>
+    <g fill="#BDD4E6" stroke="none">
+      <path d="M-61 33C-41 53-47 76-49 90C-46 106-34 114-25 122C-38 119-49 117-52 110C-53 125-44 145-40 154C-49 151-65 147-68 145C-55 109-59 87-61 33Z"/>
+      <path d="M-12 55C-14 70-19 73-21 77C-21 66-32 56-36 49C-28 54-24 52-20 57Z M-34 150C-28 133-28 101-20 85C-23 109-21 132-34 150Z M34 47C52 59 52 72 55 74C54 94 55 115 62 134C50 126 44 107 42 96C52 108 50 98 47 84Z"/>
+      <path fill="#FAFDFE" d="M-55 26C-42 27-37 46-37 57C-41 50-44 39-55 26 M-31 62C-23 67-23 99-32 111C-28 95-33 70-31 62 M41 98C45 122 46 132 51 144C48 145 45 146 43 147Z"/>
+    </g>
+    <path fill="#E5F2FA" d="M-22-3C-38 5-38 15-42 36C-37 33-30 30-26 29C-23 31-20 34-18 36C-20 39-23 42-24 44C-19 47-15 52-10 57C-10 44-14 25-21 12C-24 6-24 4-22-3Z"/>
+    <path fill="#E6F2FA" d="M18-2C35 8 40 19 43 31C37 29 33 26 27 26C30 29 33 32 35 36C31 41 31 43 30 49C29 30 23 19 19 13Z"/>
+    <path fill="#AABFD3" stroke="none" d="M-39 31C-37 15-33 9-26 5C-29 19-37 27-39 31 M-23 34C-17 38-12 42-12 50L-21 44L-16 37Z M22 4 C33 12 37 19 39 26 C33 24 27 16 22 4"/>
+    <path fill="none" opacity=".58" d="M38 64 C41 65 48 65 52 63 M38 67C39 77 40 84 40 89C43 91 46 92 49 93C52 91 53 89 54 88C53 79 53 72 52 68"/>
+    <use href="#button" x="-17" y="66"/><use href="#button" x="-18" y="91"/><use href="#button" x="-20" y="116"/><use href="#button" x="-22" y="142"/>
+  </g>
+  <g id="sleeve">
+    <path fill="url(#cloth)" d="M-4-12C-15-10-20-2-21 12C-22 25-24 39-27 49C-14 55 6 56 19 52C19 35 17 18 15 11C13 2 11-9 2-10"/>
+    <g stroke="none">
+      <path fill="#BDD4E6" d="M10 4C7 19 6 37 9 47C5 43 2 41-3 39C-2 46 0 49 4 53C9 53 14 52 18 51C17 31 16 13 10 4"/>
+      <path fill="#F4FBFF" d="M-15 3C-20 16-18 29-20 39C-12 31-16 14-10 6Z"/>
+      <path fill="#5A3E2B" opacity=".44" d="M-25 42C-14 47 3 49 18 45C6 51-15 48-25 42 M3 6 C11 14 6 25 10 34C3 26 6 15 3 6"/>
+    </g>
+  </g>
+
+  <!-- 站姿下半身，脚趾、凉鞋和裤筒独立 -->
+  <g id="sandals">
+    <path fill="url(#leather)" d="M-16-13C-5-21 23-16 30-4C34 1 32 6 22 9C12 12-9 10-15 5C-18 1-18-9-16-13Z"/>
+    <path fill="#D5AC76" d="M-16-14C-6-22 29-15 31-5C34 2 22 6 13 6C0 6-15 4-17-3Z"/>
+    <path fill="url(#skin)" d="M-14-26 C-13-19-15-14-14-10 C-13-3-2 0 11 1 C20 1 27 0 27-4 C28-8 24-9 21-9 C21-12 17-13 15-12 C11-15 10-20 10-26"/>
+    <path fill="#F0CBB0" stroke="none" d="M-12-22C-11-13-12-7 8-3L14-10L-5-23Z"/>
+    <path fill="#5A3E2B" stroke="none" d="M21-10C18-8 21-5 21-5C21-8 23-9 21-10 M16-10C13-8 15-5 16-4C16-8 17-9 16-10"/>
+    <path fill="url(#leather)" d="M-15-15C-11-27 6-29 14-18C8-17 3-14 3-9C-4-15-8-15-15-12Z"/>
+    <path fill="url(#leather)" d="M-13-6C-11-18 7-19 16-12C10-12 5-6 5 1C-2 1-7-2-13-3Z"/>
+    <path fill="#E7C291" stroke="none" d="M-10-9C-7-15 4-16 9-12C2-13-4-12-10-9 M-11-19C-6-26 6-25 10-21C4-23-2-23-11-19"/>
+  </g>
+  <g id="standing">
+    <path fill="url(#skin)" d="M12 204 C16 231 20 254 18 275 C17 284 20 292 33 294 C47 294 48 287 45 281 C41 268 48 248 48 212Z"/>
+    <path fill="url(#skin)" d="M-51 202 C-54 230-45 254-48 276 C-50 288-54 295-40 299 C-27 300-22 292-22 286 C-22 267-12 243-13 209Z"/>
+    <g fill="#F0CBB0" stroke="none">
+      <path d="M-51 225C-49 242-44 264-46 277C-42 264-41 254-42 244C-35 248-23 244-19 240L-15 221Z"/>
+      <path d="M17 222C19 232 22 267 20 277C26 267 23 242 25 236C33 238 41 236 46 233L46 212Z"/>
+    </g>
+    <use href="#sandals" transform="translate(32 291) rotate(-5)"/>
+    <use href="#sandals" transform="translate(-35 297) rotate(3) scale(-1 1)"/>
+    <path fill="url(#khaki)" d="M-52 131 C-58 159-57 195-58 227 C-43 234-19 234-7 231 C-3 210-1 190 3 177 C5 190 6 212 9 227 C20 233 42 232 56 224 C54 210 54 196 54 174 C54 156 50 142 48 129Z"/>
+    <g stroke="none">
+      <path fill="#B59B78" d="M-54 145C-49 155-30 162-11 160C-6 170-16 181-36 188C-26 187-14 184-8 180C-17 197-14 216-14 229L-8 230C-4 195-1 187 3 173C9 188 12 211 16 229C20 218 13 189 9 183C17 191 28 196 38 194C24 187 10 170 13 163C20 165 41 158 49 155L46 133Z"/>
+      <path fill="#F2DEC2" d="M-46 169C-51 192-48 212-46 218C-45 201-41 189-39 180 M31 176C42 178 49 185 49 198C45 186 33 183 31 176"/>
+      <path fill="#5A3E2B" opacity=".6" d="M-56 216C-39 222-22 223-8 221C-21 225-44 224-56 216 M9 217C29 222 45 217 54 214C42 222 23 224 9 217 M0 145C3 154 2 169 3 176C6 162 6 154 4 145 M7 170C12 169 15 163 13 151C16 158 16 170 7 170 M-51 159C-52 170-55 175-56 176C-48 170-49 162-51 159"/>
+    </g>
+  </g>
+  <g id="sole">
+    <path fill="url(#leather)" d="M-15-21C-14-29-10-30-6-29C-3-34 1-33 5-31C9-33 14-29 13-25C22-23 21-15 18-10C15-3 14 13 9 18C6 22-7 22-11 19C-18 13-21-13-15-21Z"/>
+    <path fill="url(#skin)" d="M-13-22 C-16-28-11-33-6-30 C-3-35 3-34 4-31 C9-34 14-28 12-24 C18-25 19-18 16-16L-10-13Z"/>
+    <path fill="#B88652" d="M-20-12C-19-27 3-30 14-20C21-15 15-7 13 3C12 15 10 21 0 22C-13 22-13 15-15 7C-17 0-21-7-20-12Z"/>
+    <path fill="#D2A66F" d="M-19-9C-17-22 4-23 12-15C17-10 9 3 9 12C9 22-8 25-11 14C-13 5-20-2-19-9Z"/>
+    <path fill="none" opacity=".39" d="M-14-10C-10-13 2-14 9-10 M-13-4C-6-7 3-7 9-5 M-10 4C-5 2 2 2 7 4 M-8 10C-4 8 2 8 6 10 M-6 15C-3 14 1 14 4 15"/>
+  </g>
+
+  <!-- 团扇握点在局部坐标 (0,60)，翻转后用于另一只手。 -->
+  <g id="grip">
+    <path fill="url(#skin)" d="M-10 8 C-18 3-14-11-10-15 C-7-19-2-19 1-16 C8-19 13-13 10-9 C15-7 14-3 12-1 C16 2 14 7 11 8 C12 14 5 16-1 13 C-4 13-9 12-10 8Z"/>
+    <path fill="#F0CBB0" stroke="none" d="M-10 4 C-6 11 4 9 9 10 C6 16-7 11-10 8Z"/>
+    <path fill="none" opacity=".78" d="M10-9 C7-10 3-9 0-7 M12-1 C8-3 4-2 1 0 M11 8 C8 6 6 6 2 7 M-10 1C-10-6-7-11-3-12C0-13 2-10-1-7C-5-3-5 0-5 2"/>
+  </g>
+  <g id="fan">
+    <path fill="#BC8D5D" d="M-3 28C-3 43-4 72-4 87 C-4 92 4 92 4 87 C4 70 3 41 3 28Z"/>
+    <path fill="url(#paper)" d="M-40 6 C-46-20-26-44 0-44 C25-44 45-22 41 5 C39 22 23 41 0 42 C-22 41-37 25-40 6Z"/>
+    <path stroke="none" fill="#FFFAE9" d="M-38-2C-37-31-14-46 9-41C-12-41-30-28-38-2 M-23 30C-10 36 17 36 30 21C18 43-13 44-23 30Z"/>
+    <g stroke="none" fill="#C7A779" opacity=".54">
+      <path d="M0 40C-15 29-25 20-37 11C-27 21-19 29 0 40 M0 40C-8 29-26 11-39-1C-29 12-14 30 0 40 M0 40C-8 21-27-2-37-15C-29-2-14 23 0 40 M0 40C-10 13-23-10-30-25C-24-10-15 11 0 40 M0 40C-6 15-14-16-21-35C-16-15-10 15 0 40 M0 40C-2 16-8-26-11-40C-10-24-6 19 0 40 M0 40C-1 21-1-28 0-42C2-25 1 15 0 40" id="ribs"/>
+      <use href="#ribs" transform="scale(-1 1)"/>
+    </g>
+    <g fill="#B68B66" stroke="none" transform="translate(0 -4) rotate(7)">
+      <ellipse cx="-14" cy="-4" rx="3.6" ry="5.7" transform="rotate(-31 -14 -4)"/>
+      <ellipse cx="-5.6" cy="-11" rx="4" ry="6.1" transform="rotate(-12 -5.6 -11)"/>
+      <ellipse cx="5.5" cy="-11" rx="4" ry="6.1" transform="rotate(12 5.5 -11)"/>
+      <ellipse cx="14" cy="-4" rx="3.7" ry="5.7" transform="rotate(31 14 -4)"/>
+      <path d="M-12 11C-12 5-5-2 0-2C5-2 12 5 12 11C12 18 6 15 1 14C-4 13-12 18-12 11Z"/>
+    </g>
+    <path fill="#E0BA86" d="M-23 33 C-13 25 12 25 23 33 C16 40 7 40 4 44L-4 44 C-7 40-16 40-23 33Z"/>
+    <path fill="none" opacity=".64" d="M-16 32C-13 34-8 38-4 41 M-9 30C-6 34-3 38-2 41 M0 29C0 32 0 37 0 41 M9 30C6 34 4 38 2 41 M16 32C12 35 9 38 4 41"/>
+    <use href="#grip" y="60"/>
+  </g>
+  <g id="straw-hat">
+    <path fill="url(#straw)" d="M-88-185C-79-229-41-253 4-253C52-253 89-220 90-174Z"/>
+    <path fill="#FFE9A4" stroke="none" d="M-68-221C-51-247-3-254 21-247C-3-244-25-243-40-231C-46-224-54-219-68-221Z"/>
+    <path fill="#5A3E2B" d="M-87-191C-71-232 59-240 89-187L94-163C55-197-43-211-96-166Z"/>
+    <path fill="#90634A" stroke="none" d="M-80-194C-46-224 36-229 74-200C29-220-29-222-80-194"/>
+    <path fill="url(#brim)" d="M-134-149C-137-186-58-207 4-205C69-204 136-179 135-146C133-117 111-105 97-106C96-144 56-168 4-169C-56-173-88-150-100-111C-121-115-134-132-134-149Z"/>
+    <path fill="url(#straw)" d="M-134-149 C-141-178-84-209-8-210C57-211 115-189 132-158C135-151 138-140 130-131C121-157 76-183 3-186C-72-188-117-163-130-133C-132-138-134-145-134-149Z"/>
+    <path fill="#FFEBAC" stroke="none" d="M-124-163 C-102-203-17-216 43-201C-10-208-90-193-124-163Z"/>
+    <g fill="none" opacity=".55">
+      <path d="M-67-218C-64-221-60-224-56-226 M-51-232C-47-235-43-237-38-238 M-58-216C-55-219-53-221-49-222 M-17-245C-12-246-8-246-3-246 M47-228C50-227 53-225 56-223 M58-227C61-226 65-222 67-219 M62-215C67-212 73-207 75-204 M39-226C42-225 45-223 48-222"/>
+      <path d="M-119-160C-114-165-111-168-106-170 M-108-176C-104-179-99-181-95-183 M-84-186C-78-189-74-190-68-191 M-30-201C-22-202-18-201-11-201 M-36-196C-30-197-27-197-23-197 M1-195C6-195 13-194 16-194 M49-195C57-194 61-192 65-191 M77-188C84-186 90-182 96-179 M84-179C91-176 97-172 100-169 M111-167C117-163 121-159 123-156"/>
+      <path d="M-120-144C-119-138-116-133-112-130 M-114-149C-113-144-111-140-108-138 M-104-153C-102-149-101-146-99-144 M-89-159C-88-156-87-154-85-153 M-54-173C-53-171-52-169-50-167 M47-170C47-173 49-175 50-177 M85-152C88-155 90-158 91-162 M95-145C99-149 102-153 103-158 M104-138 C109-142 111-149 112-152 M109-129C115-134 118-139 119-145 M117-126C120-128 123-134 124-136"/>
+    </g>
+    <path fill="none" d="M-112-174C-115-178-118-178-123-177 M-84-196C-82-199-83-202-88-204 M79-192C84-195 87-195 90-194 M125-162C132-163 135-161 136-158 M-130-137C-134-135-136-130-135-127"/>
+  </g>
+  <g id="apple">
+    <path fill="#D4A572" d="M-3 18C-3 45-3 81-3 103C-3 107 3 107 3 103C3 84 3 44 3 18Z"/>
+    <path fill="url(#syrup)" d="M-20-24C-19-27-24-27-21-31C-16-37 16-37 21-31C24-28 19-26 20-24C34-12 34 11 21 23C11 32-11 32-22 21C-35 9-33-11-20-24Z"/>
+    <ellipse cx="0" cy="-29" rx="18.5" ry="4.8" fill="#AF2721" stroke="none"/>
+    <path fill="#F97844" stroke="none" d="M-21-16C-14-24 2-23 15-18C5-16 2-15-1-12C-6-8-12-8-21-16 M-26 1C-25 14-14 23-7 23C-22 26-28 12-26 1Z"/>
+    <path fill="#FFB8A8" stroke="none" d="M-19-30 C-9-36 13-35 19-30 C8-33-9-32-19-30 M11 23 C19 15 24 12 26 2 C26 13 20 19 11 23"/>
+    <g fill="#FFFFFF" stroke="none"><ellipse cx="-17" cy="-10" rx="4.4" ry="7.8" transform="rotate(32 -17 -10)"/><circle cx="-6" cy="-15" r="2.8"/><circle cx="21" cy="-6" r="2"/><path d="M-15-28C-9-25 0-25 7-26C0-24-9-23-15-28"/></g>
+    <use href="#grip" y="78"/>
+  </g>
+  <path id="spark" fill="#F4D03F" stroke="none" d="M0-15C1-4 4-1 12 0C4 1 1 4 0 15C-1 4-4 1-12 0C-4-1-1-4 0-15Z"/>
+  <g id="drop">
+    <path fill="url(#water)" stroke="#5A3E2B" d="M0-10C-2-4-7 0-6 5C-5 12 5 12 6 5C7 0 2-5 0-10Z"/>
+    <ellipse stroke="none" fill="white" cx="-2.2" cy="3" rx="1.45" ry="2.65"/>
+  </g>
+  <g id="spirit">
+    <circle cx="2" cy="1" r="34" fill="#87D3F8" stroke="none" opacity=".62" filter="url(#water-halo)"/>
+    <g fill="url(#water)" stroke-opacity=".71">
+      <path d="M-26-2C-37-14-41-7-30 3L-24 5 M26 1C35-6 40-2 32 4L24 7 M-15 20C-18 30-9 35-8 24 M10 24C12 33 21 31 17 20"/>
+      <path fill-opacity=".9" d="M13-35C8-25-6-33-21-18C-35-4-31 23-6 26C17 31 35 14 27-9C23-20 14-20 17-32C18-37 16-37 13-35Z"/>
+    </g>
+    <g stroke="none">
+      <path fill="white" opacity=".83" d="M-24-4C-23-15-11-25 1-23C-4-21-11-19-15-14C-18-10-19-6-24-4 M10 19C18 16 22 12 24 5C25 14 20 19 10 19"/>
+      <ellipse fill="#5A3E2B" cx="-13" cy="-1" rx="2.5" ry="3.1"/><ellipse fill="#5A3E2B" cx="9" cy="-2" rx="2.5" ry="3.1"/>
+      <ellipse fill="#F7B2A3" cx="-18" cy="5" rx="4" ry="2.2"/><ellipse fill="#F7B2A3" cx="14" cy="4" rx="4" ry="2.2"/>
+      <circle fill="white" cx="-5" cy="-15" r="2.6"/><circle fill="white" cx="3" cy="-17" r="1.5"/>
+    </g>
+    <path fill="#F7B2A3" d="M-6 4C-3 5 0 5 3 4C2 12-5 12-6 4Z"/>
+    <g fill="#87D3F8" fill-opacity=".44" stroke-opacity=".44">
+      <circle cx="-35" cy="-23" r="3.5"/><circle cx="30" cy="-34" r="4.6"/><circle cx="36" cy="18" r="2.3"/>
+    </g>
+  </g>
+  <g id="melon">
+    <path fill="#6AA84F" d="M-29 12C-27 9-26 5-24 3C-9 12 13 12 25 1C26 4 29 8 30 11C22 28-15 31-29 12Z"/>
+    <path fill="#F9EEBA" d="M-27 8C-24 0-5-28-2-34C2-36 24 0 27 6C13 23-14 23-27 8Z"/>
+    <path stroke="none" fill="#E65C5C" d="M-25 4 C-21-4-5-29-1-33C2-33 19-6 24 3C14 17-14 18-25 4Z"/>
+    <path fill="#FFA18A" stroke="none" d="M-22 4C-19-3-8-23-1-31C-6-19-13-9-19 6Z"/>
+    <g fill="#333333" stroke="none">
+      <path id="seed" d="M-1-20C-7-12 4-11-1-20Z"/>
+      <use href="#seed" transform="translate(-9 13) rotate(12 0 -18)"/><use href="#seed" transform="translate(9 13) rotate(-15 0 -18)"/>
+      <use href="#seed" transform="translate(1 20)"/><use href="#seed" transform="translate(-16 21)"/><use href="#seed" transform="translate(17 21)"/>
+    </g>
+  </g>
+  <g id="pop">
+    <path fill="#DEB179" d="M-4 42C-4 50-5 65-5 77C-4 82 4 82 5 77C5 64 4 51 4 42Z"/>
+    <path fill="url(#ice)" d="M-15 10C-14-4 14-5 16 10C17 19 16 45 15 51C14 56-14 56-15 51C-16 45-16 18-15 10Z"/>
+    <path fill="#4DA6CE" stroke="none" d="M11 4C15 9 14 34 12 49C9 51-4 51-13 50C-4 44 7 49 8 44C10 30 10 11 11 4"/>
+    <path fill="#E4FBFF" stroke="none" d="M-11 13C-11 7-6 4-5 9L-7 38C-7 42-12 43-12 39Z M0 13C0 9 3 7 4 12L3 32C3 36 0 37 0 34Z"/>
+  </g>
+
+  <!-- 猫咪老师。脸、斑纹、铃铛、肉垫和三个眼神共用同一局部原点。 -->
+  <g id="bell">
+    <path fill="url(#gold)" d="M-8-6C-14 0-9 10 0 10C9 10 14 0 8-6C5-11-5-11-8-6Z"/>
+    <path fill="none" d="M-7-2C-3-3 3-3 7-2M0 3C0 5 0 8 0 9"/>
+    <circle fill="#5A3E2B" stroke="none" cy="3" r="2.6"/><ellipse cx="-3" cy="-5.4" rx="3" ry="1.7" fill="#FFF9CD" stroke="none"/>
+  </g>
+  <g id="pads" fill="#EBA9A6" stroke="none">
+    <ellipse cx="0" cy="2" rx="4.6" ry="4.1"/>
+    <ellipse cx="-4.8" cy="-3.4" rx="1.5" ry="2"/>
+    <ellipse cx="0" cy="-5.6" rx="1.6" ry="2.3"/>
+    <ellipse cx="4.8" cy="-3.4" rx="1.5" ry="2"/>
+  </g>
+  <g id="cat-head">
+    <path fill="#C94A38" d="M-38 21C-29 46 25 49 38 21C38 53-35 56-38 21Z"/>
+    <use href="#bell" x="-5" y="47"/>
+    <path fill="url(#milk)" d="M-48-17C-50-27-49-43-45-51C-42-56-25-44-18-39C-8-42 8-42 20-39C27-44 44-52 47-50C49-49 51-30 48-15C56-1 55 14 45 24C32 38 17 40 0 40C-15 40-34 38-46 25C-56 14-55-4-48-17Z"/>
+    <g stroke="none">
+      <path fill="#EAE6E1" d="M-47 20C-35 32-21 34-4 34C20 34 42 27 51 5C48 31 23 40-4 38C-26 38-42 30-47 20Z"/>
+      <path fill="#E89B54" d="M-46-30C-46-40-45-47-43-50C-39-49-30-44-24-40C-30-41-41-35-46-30Z M-17-38C-22-34-23-22-17-18C-13-15-8-14 0-15C2-24 9-34 15-39C3-41-5-41-17-38Z"/>
+      <path fill="#8E8D8A" d="M45-48C47-40 47-33 46-26C43-34 35-38 29-39C35-43 40-46 45-48Z M4-40C0-33-6-21-6-15 C10-13 19-18 23-26C25-31 25-35 21-37C16-39 10-40 4-40Z"/>
+      <path fill="#EDD0BF" d="M-44-26C-44-31-42-38-36-40C-38-37-40-29-39-27Z M43-25C42-30 38-38 34-38C39-38 43-32 43-25"/>
+      <ellipse cx="-33" cy="10" fill="url(#flush)" rx="16" ry="9" opacity=".59"/>
+      <ellipse cx="33" cy="10" fill="url(#flush)" rx="16" ry="9" opacity=".59"/>
+      <path id="cheek-mark" fill="#C94A38" d="M-43-11C-41-12-36-7-38-6C-40-5-44-9-43-11 M-44-5C-46-2-41 0-38-1C-37-3-41-4-44-5 M-44 7C-42 5-35 7-34 9C-36 11-43 10-44 7 M-42 15C-41 12-36 12-33 13C-34 16-39 17-42 15"/>
+      <use href="#cheek-mark" transform="scale(-1 1)"/>
+      <path fill="#5A3E2B" d="M-4 6C-2 5 2 5 4 6C4 9 0 10 0 10C0 10-4 9-4 6Z"/>
+    </g>
+  </g>
+  <g id="cat-grin">
+    <path fill="none" d="M-10 11C-8 17-1 15 0 11C1 15 8 17 10 11"/>
+  </g>
+  <g id="cat-lids" fill="none">
+    <path d="M-32 0C-27-7-17-7-12-1M12-1C17-7 27-7 32 0"/>
+  </g>
+  <g id="cat-sleep">
+    <path fill="none" d="M-32-1C-27 3-17 4-13 0 M13 0C18 4 27 3 32-1"/>
+    <use href="#cat-grin"/>
+  </g>
+  <g id="cat-eye">
+    <path fill="white" d="M-10 2C-9-10 6-12 10 1C5-1-3 0-10 2Z"/>
+    <ellipse cx="-2" cy="-4.3" rx="5.7" ry="6.5" fill="#442A24" stroke="none"/>
+    <circle cx="-4" cy="-7" r="2" fill="white" stroke="none"/>
+  </g>
+  <g id="star-eye">
+    <path fill="#FFFEFA" d="M-12 4C-12-13 7-17 12 3C5 1-4 1-12 4Z"/>
+    <path fill="#4F332B" stroke="none" d="M-8 2 C-10-16 10-15 8 1C1 0-3 1-8 2Z"/>
+    <path fill="#FFFFFF" stroke="none" d="M-1-10C0-6 1-5 4-5C1-4 0-3-1 1C-2-3-3-4-6-5C-3-5-2-6-1-10"/>
+    <circle fill="white" cx="4.5" cy="-2" r="1.6" stroke="none"/>
+  </g>
+  <g id="cat-seat">
+    <path fill="url(#milk)" d="M38 13C57 14 55 5 62 9 C73 14 57 37 37 37Z"/>
+    <path fill="url(#milk)" d="M-30-41C-42-27-54 3-53 22 C-52 42-37 52-12 51 C17 57 46 52 53 35 C63 11 46-29 30-43Z"/>
+    <g stroke="none">
+      <path fill="#EAE6E1" d="M-49 29C-37 46-10 45 6 46C32 46 45 32 52 14C59 41 36 54 5 52C-17 48-39 55-49 29Z"/>
+      <path fill="#E89B54" d="M29-40C26-24 33-13 44-6C45-11 42-15 41-21C38-28 34-35 29-40Z"/>
+      <path fill="#8E8D8A" d="M36-12C31-3 35 18 50 21C55 18 54 12 52 4C50-9 45-16 43-18C43-14 43-11 36-12Z"/>
+    </g>
+  </g>
+  <g id="excited">
+    <use href="#cat-seat"/>
+    <path fill="url(#milk)" d="M-28 18C-32 11-37 10-43 13C-49 18-41 36-33 45C-29 51-23 51-18 45"/>
+    <path fill="url(#milk)" d="M29 23C25 12 17 9 12 14C6 23 16 47 20 51C25 55 33 50 36 44"/>
+    <use href="#pads" transform="translate(-35 25) rotate(-25)"/>
+    <use href="#pads" transform="translate(20 25) rotate(-13)"/>
+    <g transform="translate(-4 -87) rotate(5)">
+      <use href="#cat-head"/>
+      <use href="#star-eye" x="-22" y="-4"/><use href="#star-eye" x="21" y="-4"/>
+      <path fill="#F59A91" d="M-7 13C-6 30 5 31 7 13Z"/><use href="#cat-grin"/>
+    </g>
+    <path fill="url(#milk)" d="M-36-20 C-53-25-68-49-63-57 C-59-65-53-60-50-57 C-48-65-42-60-43-54 C-36-44-29-42-24-37"/>
+    <path fill="url(#milk)" d="M36-19C50-24 58-48 54-56C51-63 46-60 43-56C38-63 34-58 35-51 C31-43 26-41 22-36"/>
+    <use href="#pads" transform="translate(-53 -50) rotate(-24) scale(.85)"/>
+    <use href="#pads" transform="translate(44 -50) rotate(18) scale(.85)"/>
+  </g>
+  <g id="curious">
+    <use href="#cat-seat"/>
+    <path fill="url(#milk)" d="M-41 16C-50 32-49 45-40 48C-37 49-32 48-28 47 M39 13C48 19 51 39 39 45C35 47 30 47 26 46"/>
+    <path fill="url(#milk)" d="M-34 14 C-34 28-26 39-30 44 C-34 54-24 56-17 55 C-5 57-9 48-8 43 C-6 36-7 29-7 25"/>
+    <path fill="url(#milk)" d="M4 25C6 32 3 42 2 48C1 56 11 57 17 55C28 57 26 48 25 43C25 37 33 22 32 15"/>
+    <path fill="none" opacity=".48" d="M-24 49C-25 51-25 52-24 54 M-19 49C-20 51-20 52-19 54 M9 50C8 52 8 53 9 55 M15 50C14 52 14 53 15 54"/>
+    <g transform="translate(-4 -80) rotate(13)">
+      <use href="#cat-head"/>
+      <use href="#cat-eye" x="-24" y="-5"/><use href="#cat-eye" x="17" y="-5"/>
+      <use href="#cat-grin" x="-2"/>
+    </g>
+  </g>
+  <g id="belly">
+    <path fill="url(#milk)" d="M32 0 C42-1 50-21 57-17 C67-13 59-1 50 5 C60 3 64 2 66 8 C69 18 53 26 36 25Z"/>
+    <path fill="url(#milk)" d="M-44-6 C-55-17-56-31-48-33 C-42-34-38-28-32-23 M2-28C-7-52 10-55 14-32"/>
+    <use href="#pads" transform="translate(-45 -24) rotate(-30) scale(.77)"/>
+    <use href="#pads" transform="translate(6 -39) scale(.72)"/>
+    <path fill="url(#milk)" d="M-37-23 C-14-58 40-48 53-13 C64 20 35 49 2 50 C-32 53-62 15-37-23Z"/>
+    <path fill="#E89B54" stroke="none" d="M-21-36C-17-29 2-30 12-42C0-44-11-42-21-36"/>
+    <path fill="#8E8D8A" stroke="none" d="M39-29 C29-21 43-9 53-6C51-14 46-23 39-29"/>
+    <path fill="url(#milk)" d="M17 10 C20 2 31-4 36-1 C39 1 41 5 39 9 C43 14 35 23 28 26"/>
+    <use href="#pads" transform="translate(32 9) rotate(38)"/>
+    <g transform="translate(-43 35) rotate(-143)">
+      <use href="#cat-head"/><use href="#cat-sleep"/>
+    </g>
+    <path fill="url(#milk)" d="M-10 26 C-18 16-8 3-2 5 C5 7 8 18 4 31"/>
+    <use href="#pads" transform="translate(-3 15)"/>
+  </g>
+  <g id="lick">
+    <path fill="url(#milk)" d="M98-24C106-46 128-25 117-11C121 1 135 12 125 19C120 25 114 23 105 14Z"/>
+    <path fill="url(#milk)" d="M-18-12 C8-44 98-52 115-5C129 31 94 54 49 52C3 58-31 42-18-12Z"/>
+    <path fill="#E89B54" stroke="none" d="M28-33C24-20 45-4 68-11C79-16 90-25 86-32C66-41 48-38 28-33Z"/>
+    <path fill="#8E8D8A" stroke="none" d="M68-10C62 12 100 22 117 7C118-17 100-28 84-33C84-26 70-20 68-10Z"/>
+    <path fill="url(#milk)" d="M-4 30C-17 38-43 36-45 45C-47 55-17 55-1 52 M76 31C71 43 53 53 30 55C12 56 10 47 21 42"/>
+    <g transform="translate(0 0) rotate(7)">
+      <use href="#cat-head"/><use href="#cat-lids"/>
+    </g>
+  </g>
+</defs>
+<rect width="100%" height="100%" fill="#FFFFFF" stroke="none"/>
+
+<g id="pose-1" aria-label="坐姿摇扇乘凉">
+  <title>坐姿摇扇乘凉</title>
+  <g fill="rgba(0,0,0,0.08)" stroke="none">
+    <ellipse cx="126" cy="680" rx="116" ry="18" transform="rotate(-16 126 680)"/>
+    <ellipse cx="134" cy="631" rx="87" ry="13"/><ellipse cx="307" cy="702" rx="78" ry="12"/>
+    <ellipse cx="353" cy="705" rx="34" ry="6"/>
+  </g>
+  <g id="cooling-off">
+    <!-- 靠后的腿与鞋底 -->
+    <path fill="url(#skin)" d="M99 575C82 561 65 572 62 589C59 604 47 633 35 642C27 649 37 664 47 661C56 646 83 624 91 610C102 600 106 586 99 575Z"/>
+    <path fill="#F0CBB0" stroke="none" d="M91 581 C83 585 67 592 65 601 C67 612 53 634 46 642C58 634 69 625 76 615C84 608 90 607 94 601Z"/>
+    <use href="#sole" transform="translate(38 657) rotate(-49)"/>
+    <path fill="url(#khaki)" d="M162 586 C140 582 116 565 86 562 C76 561 68 564 63 575 C77 568 89 576 91 590 C90 604 82 611 78 613 C101 626 137 642 170 636 C190 629 197 607 190 594Z"/>
+    <path fill="#AA9271" stroke="none" d="M105 572C118 576 116 601 144 603C132 609 113 605 104 598C104 609 118 619 120 620C105 620 93 613 86 609C95 600 100 583 87 566Z"/>
+    <path fill="none" opacity=".6" d="M83 563C102 566 108 586 99 605"/>
+    <path fill="url(#skin)" d="M154 608 C144 603 131 609 121 622 C111 635 105 665 81 680 C74 686 78 701 91 705 C112 690 139 674 149 655 C173 640 174 616 154 608Z"/>
+    <path fill="#F0CBB0" stroke="none" d="M125 626 C130 620 146 617 156 625 C140 627 144 646 128 657 C125 671 104 689 92 697 C110 693 126 679 141 662 L166 627 L147 609Z"/>
+    <path fill="url(#khaki)" d="M194 587 C183 583 152 592 129 607 C123 610 120 618 117 626 C133 619 151 634 147 655 C175 654 204 634 206 614 C205 602 200 592 194 587Z"/>
+    <path fill="#B29976" stroke="none" d="M150 612 C172 613 193 609 203 602 C210 624 178 648 152 652 C151 636 145 627 134 624 C141 624 158 631 165 640 C162 627 159 621 150 612Z"/>
+    <path fill="none" opacity=".58" d="M124 615 C145 606 163 632 157 650"/>
+    <use href="#sole" transform="translate(85 698) rotate(-31)"/>
+    <!-- 左臂在躯干之后向下撑地 -->
+    <path fill="url(#skin)" d="M195 514 C199 540 213 562 216 586 C214 592 206 601 209 605 C212 609 219 602 221 602 C225 607 246 615 252 610 C256 606 248 603 248 603 C248 598 239 594 236 590 C230 568 225 530 217 509Z"/>
+    <path fill="#F0CBB0" stroke="none" d="M199 527C202 537 213 559 217 581C216 560 208 540 218 535Z"/>
+    <path fill="none" opacity=".6" d="M234 602 C239 607 243 608 248 609 M240 599 C243 602 245 603 248 604"/>
+    <use href="#sleeve" transform="translate(204 490) rotate(-10)"/>
+    <use href="#shirt" transform="translate(165 460) rotate(5) scale(.88 .95)"/>
+    <path fill="url(#skin)" d="M113 515 C112 530 104 539 100 539 C91 535 88 525 78 522 C72 519 62 531 67 539 C75 551 92 567 102 565 C117 561 125 543 130 534Z"/>
+    <path fill="#F0CBB0" stroke="none" d="M111 533C109 539 105 546 100 549 C104 549 116 542 120 548 L125 536Z"/>
+    <use href="#sleeve" transform="translate(128 490) rotate(27)"/>
+    <g transform="translate(163 463) rotate(7) scale(-.97 .97)">
+      <use href="#head"/><use href="#gaze"/><use href="#smile"/>
+      <use href="#straw-hat" transform="rotate(-4 0 -165)"/>
+    </g>
+    <use href="#fan" transform="translate(73 527) rotate(-18) scale(-1 1) translate(0 -60)"/>
+  </g>
+  <use href="#belly" transform="translate(319 623)"/>
+  <use href="#melon" transform="translate(357 682) rotate(7)"/>
+</g>
+<g id="pose-2" transform="translate(400 0)" aria-label="手持苹果糖仰望">
+  <title>手持苹果糖仰望</title>
+  <g fill="rgba(0,0,0,0.08)" stroke="none">
+    <ellipse cx="124" cy="700" rx="96" ry="13"/><ellipse cx="300" cy="701" rx="74" ry="11"/>
+  </g>
+  <g id="candy-watch">
+    <use href="#standing" transform="translate(123 400)"/>
+    <path fill="url(#skin)" d="M211 419C240 414 260 389 277 365 C282 357 281 347 287 345 C291 344 294 348 293 355 C300 354 305 364 298 369 C280 395 261 432 222 445Z"/>
+    <path fill="#F0CBB0" stroke="none" d="M218 422C228 430 247 421 259 412 C242 431 231 432 220 438Z"/>
+    <path fill="url(#cloth)" d="M169 420 C185 414 207 412 223 400 C221 415 226 440 236 448 C224 453 203 467 176 469Z"/>
+    <path fill="#BDD4E6" stroke="none" d="M174 429 C195 425 203 418 214 409 C202 426 190 443 199 449 C208 452 218 445 228 442L234 448L192 466Z"/>
+    <path fill="none" opacity=".5" d="M214 408C212 424 219 443 225 452"/>
+    <use href="#shirt" transform="translate(130 399) rotate(3)"/>
+    <path fill="url(#skin)" d="M57 458 C53 480 51 513 40 535 C33 541 19 546 18 550 C18 554 23 553 29 550 C23 556 16 558 18 562 C20 565 27 560 30 559 C28 562 23 565 27 567 C31 571 40 560 45 558 C41 569 46 571 50 565 C54 558 53 549 57 542 C69 519 84 487 83 465Z"/>
+    <path fill="#F0CBB0" stroke="none" d="M57 477 C54 499 50 516 45 529 C53 519 62 494 75 492L80 478Z"/>
+    <use href="#sleeve" transform="translate(81 435) rotate(21)"/>
+    <g transform="translate(135 400) rotate(-10)">
+      <use href="#head"/><use href="#gaze" y="-1"/><use href="#laugh"/>
+    </g>
+    <use href="#apple" transform="translate(304 277) rotate(5)"/>
+    <g fill="#F4D03F" stroke="none">
+      <use href="#spark" transform="translate(261 212) scale(1.15)"/><use href="#spark" transform="translate(223 177) scale(.77)"/>
+      <use href="#spark" transform="translate(300 187) scale(.54)"/><use href="#spark" transform="translate(244 243) scale(.39)"/>
+      <circle cx="200" cy="182" r="2.6"/><circle cx="236" cy="199" r="1.9"/><circle cx="288" cy="226" r="2.5"/><circle cx="269" cy="176" r="1.8"/>
+    </g>
+  </g>
+  <use href="#excited" transform="translate(300 649)"/>
+</g>
+<g id="pose-3" transform="translate(800 0)" aria-label="弯腰逗小妖怪">
+  <title>弯腰逗小妖怪</title>
+  <g fill="rgba(0,0,0,0.08)" stroke="none">
+    <ellipse cx="117" cy="700" rx="94" ry="13"/><ellipse cx="299" cy="701" rx="70" ry="11"/>
+  </g>
+  <g id="water-friend">
+    <use href="#standing" transform="translate(116 400)"/>
+    <!-- 远侧袖口在衣襟之后，掌心展开托在水滴下。 -->
+    <path fill="url(#skin)" d="M180 468 C184 488 194 510 208 515 C223 516 245 506 260 505 C272 512 291 507 296 498 C299 493 312 487 307 483 C304 480 299 484 296 486 C304 477 299 475 295 478 C289 483 282 485 274 485 C282 479 284 474 280 473 C271 473 258 482 253 485 C242 490 226 489 216 491 C210 482 211 470 208 463Z"/>
+    <path fill="#F0CBB0" stroke="none" d="M193 480C204 496 204 510 230 506C242 503 253 499 264 500C276 504 284 501 292 499C282 511 269 506 262 504C243 505 226 512 211 513C204 510 195 497 193 480Z"/>
+    <path fill="none" opacity=".65" d="M278 493 C289 493 293 490 297 485 M289 502 C293 499 295 494 299 491"/>
+    <use href="#sleeve" transform="translate(187 432) rotate(-24)"/>
+    <use href="#shirt" transform="translate(151 403) rotate(13) scale(.93 .97)"/>
+    <path fill="url(#skin)" d="M81 473 C85 493 92 517 108 523 C123 528 160 515 191 506 C210 511 226 511 238 505 C245 502 256 496 253 492 C252 489 247 490 242 492 C248 487 245 483 239 485 C228 490 221 489 214 486 C218 484 226 478 222 474 C218 471 206 478 199 478 C191 479 189 484 181 485 C164 488 136 492 119 494 C116 487 114 477 107 465Z"/>
+    <path fill="#F0CBB0" stroke="none" d="M88 484C94 500 105 518 116 518C131 518 161 510 193 498C211 505 227 505 240 501C228 512 207 507 191 504C166 510 124 529 106 521C97 514 92 500 88 484Z M91 477C98 477 111 475 115 485C106 481 100 485 97 490Z"/>
+    <path fill="none" opacity=".65" d="M208 493C220 498 235 495 242 492 M220 502 C232 502 240 499 246 496 M118 494C115 494 112 496 110 498"/>
+    <use href="#sleeve" transform="translate(86 434) rotate(-17)"/>
+    <g transform="translate(155 403) rotate(13)">
+      <use href="#head"/><use href="#gaze" transform="translate(1 -5) scale(1 .87)"/><use href="#smile"/>
+    </g>
+  </g>
+  <use href="#spirit" transform="translate(262 432) rotate(6)"/>
+  <use href="#curious" transform="translate(299 647)"/>
+</g>
+<g id="pose-4" transform="translate(1200 0)" aria-label="举扇舔冰棒">
+  <title>举扇舔冰棒</title>
+  <g fill="rgba(0,0,0,0.08)" stroke="none">
+    <ellipse cx="125" cy="651" rx="106" ry="13" transform="rotate(10 125 651)"/>
+    <ellipse cx="190" cy="701" rx="32" ry="9"/><ellipse cx="305" cy="696" rx="80" ry="12"/>
+  </g>
+  <g id="summer-heat">
+    <!-- 远膝抬起，近腿向前方伸展 -->
+    <path fill="url(#skin)" d="M176 585 C183 561 211 556 218 575 C225 590 207 630 211 653 C215 668 199 672 192 660 C187 652 189 622 187 606 C183 606 180 611 175 616Z"/>
+    <path fill="#F0CBB0" stroke="none" d="M188 570C181 590 195 591 195 610 C197 630 192 650 199 656 C192 660 192 647 190 621 C188 598 183 606 176 607Z"/>
+    <use href="#sandals" transform="translate(202 664) rotate(-3) scale(.89 .89)"/>
+    <path fill="url(#khaki)" d="M96 589 C128 594 165 566 191 563 C185 570 181 594 189 613 C176 622 157 629 146 634 C129 645 97 650 83 629Z"/>
+    <path fill="#AC9071" stroke="none" d="M158 574C151 585 139 595 140 609C157 605 177 608 185 602L187 612L153 626L104 614Z"/>
+    <path fill="none" opacity=".58" d="M179 567C171 578 172 604 179 618"/>
+    <path fill="url(#skin)" d="M115 613C125 595 149 595 158 617 C167 636 178 661 193 674 C199 681 197 694 186 698 C177 700 153 675 143 664 C131 650 124 648 114 641Z"/>
+    <path fill="#F0CBB0" stroke="none" d="M139 604C130 620 132 636 148 653C160 669 172 679 184 692C172 687 159 671 149 663C135 648 129 650 116 636Z"/>
+    <path fill="url(#khaki)" d="M79 601C96 590 131 594 145 601C125 601 120 620 122 643C100 641 77 631 79 601Z"/>
+    <path fill="#A68C6C" stroke="none" d="M82 609C89 621 98 628 116 633L120 641C103 638 86 631 82 609Z"/>
+    <path fill="none" opacity=".58" d="M134 599C118 602 111 623 112 641"/>
+    <use href="#sole" transform="translate(194 687) rotate(48)"/>
+    <path fill="url(#skin)" d="M62 512 C58 539 55 580 42 607 C35 614 20 617 16 623 C12 627 20 627 24 626 C20 630 19 634 26 633 C27 637 38 632 42 631 C40 636 39 640 44 639 C51 636 55 628 59 621 C72 594 84 564 88 530Z"/>
+    <g fill="none" opacity=".65"><path d="M24 626C28 623 33 621 36 620 M26 633C30 630 36 627 38 625 M42 631C45 629 47 626 49 623"/></g>
+    <path fill="#F0CBB0" stroke="none" d="M62 535C63 556 58 583 55 591C63 583 68 556 81 553L83 541Z"/>
+    <path fill="url(#skin)" d="M181 506 C193 531 203 553 218 554 C230 558 254 542 269 530 C274 520 266 510 255 511 C241 523 234 527 224 529 C217 518 217 507 205 492Z"/>
+    <path fill="#F0CBB0" stroke="none" d="M201 535C207 551 218 557 229 551 C236 548 246 541 248 538 C235 545 224 547 218 545 C206 536 211 523 216 515L198 513Z"/>
+    <use href="#sleeve" transform="translate(184 489) rotate(-27)"/>
+    <use href="#shirt" transform="translate(134 456) rotate(6) scale(.91 .94)"/>
+    <use href="#sleeve" transform="translate(85 492) rotate(14)"/>
+    <g transform="translate(139 459) rotate(3)">
+      <use href="#head"/><use href="#gaze"/><use href="#laugh"/>
+      <use href="#drop" transform="translate(-46 -37) rotate(8) scale(.83)"/>
+    </g>
+    <use href="#fan" transform="translate(266 522) rotate(-21) translate(0 -60)"/>
+  </g>
+  <g id="iced-treat">
+    <use href="#lick" transform="translate(275 642) scale(.88 .94)"/>
+    <g fill="#8FD3F4" fill-opacity=".7" stroke="none">
+      <path d="M239 702C229 701 230 696 245 696C256 696 254 699 262 700C277 701 274 709 261 709C246 710 253 704 239 702Z"/>
+      <ellipse cx="282" cy="710" rx="6.2" ry="2.8"/><ellipse cx="248" cy="714" rx="4.3" ry="1.9"/>
+      <path fill="#FFFFFF" d="M251 702C257 701 266 703 268 705C264 704 258 702 251 702Z"/>
+    </g>
+    <use href="#pop" transform="translate(269 661) rotate(35) scale(.83)"/>
+    <g transform="translate(275 642) rotate(7)">
+      <path fill="#F0949D" d="M-7 12C-8 17-13 23-8 26C-2 31 4 20 5 13Z"/>
+      <path fill="none" opacity=".42" d="M-1 14C-1 18-4 19-4 22"/>
+      <use href="#cat-grin"/>
+    </g>
+  </g>
+</g>
+
+</svg>
+<nav aria-label="下载 SVG 立绘">
+  <button type="button" data-pose="1" aria-label="下载坐姿摇扇乘凉 SVG"><small>01</small>摇扇乘凉</button>
+  <button type="button" data-pose="2" aria-label="下载手持苹果糖仰望 SVG"><small>02</small>仰望苹果糖</button>
+  <button type="button" data-pose="3" aria-label="下载弯腰逗小妖怪 SVG"><small>03</small>轻捧水妖</button>
+  <button type="button" data-pose="4" aria-label="下载举扇舔冰棒 SVG"><small>04</small>举扇舔冰棒</button>
+  <button class="all" type="button" data-pose="0" aria-label="下载整张四联立绘 SVG">下载整张 SVG</button>
+</nav>
+<output aria-live="polite"></output>
+</main>
+<template id="download-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 1v9m-4-4 4 4 4-4M2 10v3a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1v-3"/></svg></template>
+<script>
+  'use strict';
+  const sheet = document.getElementById('summer-sheet');
+
+  // 递归查找 <use>、渐变与滤镜所需的定义，导出的单图不携带其他动作。
+  function keepDependencies(defs, pose) {
+    const keep = new Set();
+    function visit(node) {
+      for (const element of [node, ...node.querySelectorAll('*')]) {
+        for (const {value} of element.attributes) {
+          const id = value.match(/^(?:url\()?#([\w-]+)\)?$/)?.[1];
+          const component = id && defs.querySelector('[id="' + id + '"]');
+          if (!component) continue;
+          let top = component;
+          while (top.parentNode !== defs) top = top.parentNode;
+          if (keep.has(top)) continue;
+          keep.add(top);
+          visit(top);
+        }
+      }
+    }
+    visit(pose);
+    for (const item of [...defs.children]) if (!keep.has(item)) item.remove();
+  }
+
+  function exportDrawing(number) {
+    const svg = sheet.cloneNode(true);
+    if (number) {
+      const pose = svg.querySelector('#pose-' + number);
+      const title = pose.getAttribute('aria-label');
+      for (const sibling of [...svg.children]) {
+        if (sibling.localName === 'g' && sibling !== pose) sibling.remove();
+      }
+      // 统一 400 × 600 的单图坐标，留足星光和脚底投影的空间。
+      svg.setAttribute('viewBox','0 0 400 600');
+      svg.setAttribute('width','400');
+      svg.setAttribute('height','600');
+      svg.setAttribute('aria-label',title);
+      svg.setAttribute('id','summer-' + number);
+      svg.querySelector('title').textContent = '夏目友人帐 · ' + title;
+      svg.querySelector('desc').textContent = '夏目贵志与猫咪老师，' + title;
+      pose.setAttribute('transform','translate(0 -150)');
+      keepDependencies(svg.querySelector('defs'),pose);
+    }
+    return '<?xml version="1.0" encoding="UTF-8"?>\n' + new XMLSerializer().serializeToString(svg);
+  }
+
+  function download(number) {
+    const file = number ? 'pose-' + number + '.svg' : 'summer.svg';
+    const url = URL.createObjectURL(new Blob([exportDrawing(number)],{type:'image/svg+xml;charset=utf-8'}));
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = file;
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    document.querySelector('output').textContent = '已请求下载 ' + file;
+    setTimeout(() => URL.revokeObjectURL(url),30000);
+  }
+  for (const button of document.querySelectorAll('button[data-pose]')) {
+    button.append(document.getElementById('download-icon').content.cloneNode(true));
+    button.addEventListener('click', () => download(Number(button.dataset.pose)));
+  }
+</script>
+</body>
+</html>

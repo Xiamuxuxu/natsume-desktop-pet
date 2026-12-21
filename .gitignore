@@ -1,0 +1,20 @@
+# Local snapshots, desktop recordings and generated macOS applications
+/版本备份/
+/夏目桌宠-录屏-*.mp4
+*.app/
+*.dSYM/
+.DS_Store
+._*
+__MACOSX/
+.build/
+DerivedData/
+__pycache__/
+*.pyc
+
+# Machine-specific settings and credentials
+.env
+.env.*
+!.env.example
+*.key
+*.p12
+*.pem
