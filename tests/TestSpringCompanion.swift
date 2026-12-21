@@ -1,4 +1,4 @@
-// swiftc Sources/{Season,CatZone,IdleTiming,SpringCompanion}.swift Tools/TestSpringCompanion.swift -o /tmp/test-companion && /tmp/test-companion
+// swiftc Sources/{Season,CatZone,IdleTiming,SpringCompanion}.swift tests/TestSpringCompanion.swift -o /tmp/test-companion && /tmp/test-companion
 import Foundation
 
 @main enum TestSpringCompanion {

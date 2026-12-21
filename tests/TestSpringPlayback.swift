@@ -1,4 +1,4 @@
-// swiftc -O Sources/{SpritePlay,SpringPose,SpringStride,SpringCat}.swift Tools/TestSpringPlayback.swift -o /tmp/test-spring && /tmp/test-spring
+// swiftc -O Sources/{SpritePlay,SpringPose,SpringStride,SpringCat}.swift tests/TestSpringPlayback.swift -o /tmp/test-spring && /tmp/test-spring
 import Foundation
 
 private struct Playback {

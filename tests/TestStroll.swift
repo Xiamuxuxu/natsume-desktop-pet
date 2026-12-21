@@ -1,5 +1,5 @@
 // After ./build.sh run:
-// swiftc -D SPRING_TRIAL -import-objc-header Sources/Raster/PetWarp.h Sources/*.swift Tools/TestStroll.swift /tmp/natsume-swift-cache/{PetWarp,SpringMotion}.o -o /tmp/test-stroll
+// swiftc -D SPRING_TRIAL -import-objc-header Sources/Raster/PetWarp.h Sources/*.swift tests/TestStroll.swift /tmp/natsume-swift-cache/{PetWarp,SpringMotion}.o -o /tmp/test-stroll
 // /tmp/test-stroll 夏目桌宠.app
 import AppKit
 

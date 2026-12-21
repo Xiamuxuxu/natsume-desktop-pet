@@ -1,5 +1,5 @@
 // Run from the project root after building the desktop app.
-// swiftc Sources/{SpritePlay,SpringPose,SpringStride,SpringCat,SpringAtlas,SpringGait,SpringActor}.swift Tools/TestSpringGait.swift -o /tmp/test-spring-gait && /tmp/test-spring-gait
+// swiftc Sources/{SpritePlay,SpringPose,SpringStride,SpringCat,SpringAtlas,SpringGait,SpringActor}.swift tests/TestSpringGait.swift -o /tmp/test-spring-gait && /tmp/test-spring-gait
 import AppKit
 @main enum TestSpringGait {
   static func main() {

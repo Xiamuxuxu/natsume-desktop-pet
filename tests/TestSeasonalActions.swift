@@ -1,4 +1,4 @@
-// Run with bash Tools/TestSeasonalActions.sh after building the app.
+// Run with bash scripts/TestSeasonalActions.sh after building the app.
 import AppKit
 
 @main enum TestSeasonalActions {
