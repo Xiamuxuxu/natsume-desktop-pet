@@ -30,7 +30,7 @@ static void silhouette(){
     };
     visit(0);
     // The opening between the knees can be enclosed when the boots cross.
-    for(int y=680;y<756;y++)for(int x=343;x<492;x++)
+    for(int y=680;y<834;y++)for(int x=343;x<492;x++)
         if(raw[y*W+x][1]>245)visit(y*W+x);
     for(int j=0;j<tail;j++){
         int i=pending[j];
@@ -137,8 +137,11 @@ static int opacity(int x,int y,int i,int frame){
     return alpha;
 }
 #include "../Winter/Coat.hpp"
+#include "../Winter/Loafers.hpp"
 static void render(int frame){
-    const auto coat=tailoring::pose(2,frame);
+    const tailoring::Loafers shoes(2,frame);
+    tailoring::weave.update(true,1.f);
+    tailoring::prepareFront(2,frame);
     silhouette();
     trackCat();
     trackLamp();
@@ -156,7 +159,8 @@ static void render(int frame){
                 rgba[3]+=alpha;
                 continue;
             }
-            if(alpha>=240)tailoring::shade(2,coat,sx,sy,r,g,b);
+            if(alpha>=240)tailoring::shade(2,sx,sy,r,g,b);
+            if(alpha>=240)shoes.draw(sx,sy,r,g,b,alpha);
             rgba[0]+=max(0,r+alpha-255);
             rgba[1]+=max(0,g+alpha-255);
             rgba[2]+=max(0,b+alpha-255);

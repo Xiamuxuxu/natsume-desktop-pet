@@ -165,7 +165,10 @@ static void detachedFlakes(){
         for(auto& c:p)c=(c*234+alpha/2)/alpha;
     }
 }
+#include "../Winter/Overcoat.hpp"
 static void render(int frame){
+    tailoring::weave.update(false,.92f);
+    auto coat=tailoring::fit(true,frame);
     flood(frame);
     if(frame>=138)glow();
     auto cat=pose(frame);
@@ -177,6 +180,7 @@ static void render(int frame){
                 int sx=2*x+dx,sy=2*y+dy,i=sy*W+sx;
                 auto [b,g,r,a]=raw[i];
                 int alpha=opacity(i,frame,sx,sy);
+                if(alpha>=240)tailoring::dye(true,coat,sx,sy,r,g,b);
                 rgba[0]+=max(0,r+alpha-255);
                 rgba[1]+=max(0,g+alpha-255);
                 rgba[2]+=max(0,b+alpha-255);

@@ -4,7 +4,7 @@
 
 Natsume and Nyanko-sensei live in a corner of your Mac. They watch cherry blossoms, share watermelon, chase maple leaves and build a snow cat. Click either character to interact, or leave them to enjoy the season.
 
-![Four winter scenes with Natsume and Nyanko-sensei](动作试片/冬季四款-0.87.png)
+![Four winter scenes with Natsume and Nyanko-sensei](动作试片/冬季四款-0.93.png)
 
 ## Features
 

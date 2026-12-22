@@ -155,7 +155,10 @@ static int opacity(int t,int i,int x,int y){
     }
     return alpha;
 }
+#include "../Winter/Overcoat.hpp"
 static void render(int frame){
+    tailoring::weave.update(false,.92f);
+    auto coat=tailoring::fit(false,frame);
     flood(frame,false);
     for(int i=0;i<N;i++)solid[i]=!outside[i];
     flood(frame,true);
@@ -176,6 +179,7 @@ static void render(int frame){
                 int sx=2*x+dx,sy=2*y+dy,i=sy*W+sx;
                 auto [b,g,r,a]=raw[i];
                 int alpha=opacity(frame,i,sx,sy);
+                if(alpha>=240)tailoring::dye(false,coat,sx,sy,r,g,b);
                 rgba[0]+=max(0,r+alpha-255);
                 rgba[1]+=max(0,g+alpha-255);
                 rgba[2]+=max(0,b+alpha-255);

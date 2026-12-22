@@ -106,8 +106,11 @@ static float vapour(int frame,int sx,int sy){
                 mist(e,frame,x,y),mist(f,frame,x,y),mist(g,frame,x,y)});
 }
 #include "../Winter/Coat.hpp"
+#include "../Winter/Loafers.hpp"
 static void render(int frame){
-    const auto coat=tailoring::pose(4,frame);
+    const tailoring::Loafers shoes(4,frame);
+    tailoring::weave.update(true,0.8f);
+    tailoring::prepareFront(4,frame);
     flood(frame);
     for(int y=0;y<h;y++){
         trackCat(frame,y);
@@ -126,7 +129,8 @@ static void render(int frame){
                         alpha=max({alpha,vapourAlpha,clamp((d-6)*5,0,170)});
                     }
                 }
-                if(alpha>=240)tailoring::shade(4,coat,sx,sy,r,g,b);
+                if(alpha>=240)tailoring::shade(4,sx,sy,r,g,b);
+                if(alpha>=240)shoes.draw(sx,sy,r,g,b,alpha);
                 rgba[0]+=max(0,r+alpha-255);
                 rgba[1]+=max(0,g+alpha-255);
                 rgba[2]+=max(0,b+alpha-255);

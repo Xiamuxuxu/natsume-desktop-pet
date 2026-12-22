@@ -26,17 +26,22 @@ swiftc -O Sources/MotionFrames.swift Tools/WatermelonGuard/ExportTransparent.swi
 
 右键夏目，选择「选择季节 → 冬」，再点「冬季动作 → 3 · 雪球大战」。雪兔先扔出雪球，猫咪老师趴在夏目的肩头还击，最后在他怀里安静下来。播放中点猫咪老师可以摸猫，点夏目换到「一起堆雪猫」。重新选择第 3 款可以重播。
 
-[四款并排播放](../动作试片/冬季四款-0.87.mp4) · [动作预览图](../动作试片/雪球大战/动作预览.png) · [透明 MOV](../动作试片/雪球大战/雪球大战-透明桌宠.mov) · [待机图](../Assets/Looks/winter-3.png) · [原声视频](../动作试片/雪球大战/素材/动作.mp4)
+[四款并排播放](../动作试片/冬季四款-0.93.mp4) · [动作预览图](../动作试片/雪球大战/动作预览.png) · [透明 MOV](../动作试片/雪球大战/雪球大战-透明桌宠.mov) · [待机图](../Assets/Looks/winter-3.png) · [原声视频](../动作试片/雪球大战/素材/动作.mp4)
 
-「雪球大战」替换了「哈气暖手」。冬季保持四款，每款静音播放 193 帧，每秒 24 帧，约 8.04 秒。四款都穿米驼色大衣、浅色毛衣、灰蓝围巾和棕色长裤。第 1、2、4 款用[冬装绘制代码](../Tools/Winter/Coat.hpp)逐帧调整衣服，保留原动作、手套、鞋靴及散步用的耳罩。第 3 款沿用原片服装，最后几帧淡出白气以便停在待机画面。
+「雪球大战」替换了「哈气暖手」。冬季保持四款，每款静音播放 193 帧，每秒 24 帧，约 8.04 秒。四款冬装和「给小雪妖围围巾」都使用冰蓝大衣、浅色手套和蓝灰格纹围巾，猫咪老师也戴同款围巾。保留原片动作和散步用的耳罩。
 
-日常构建直接使用[透明帧](../Assets/Motions/Winter/WinterSnowball.lzfse)和[猫咪点击区域](../Assets/Motions/Winter/WinterSnowball.hit)。更改服装后，可用以下命令从原视频重新生成四款动作和待机图。
+0.93 版的四款动作和随机的小雪妖动画统一穿敞襟冰蓝大衣，内搭米白毛衣和深色长裤。第 1、2、4 款在[大衣配色](../Tools/Winter/Coat.hpp)的基础上[跟踪衣襟和袖口](../Tools/Winter/OpenFront.hpp)，在手臂和猫咪老师身后绘制毛衣与裤腰。第 3 款和小雪妖动画沿用[原有的敞襟造型](../Tools/Winter/Overcoat.hpp)。[围巾格纹](../Tools/Winter/Plaid.hpp)随布料移动，在边缘和遮挡处淡出。
+
+0.91 版以小雪妖动画的深棕色低帮皮鞋为准，用[皮鞋绘制代码](../Tools/Winter/Loafers.hpp)跟踪第 1、2、4 款的脚踝位置，延长裤脚并绘制鞋面横带和鞋底。
+
+日常构建直接使用[透明帧](../Assets/Motions/Winter/WinterSnowball.lzfse)和[猫咪点击区域](../Assets/Motions/Winter/WinterSnowball.hit)。更改服装后，可用以下命令从原视频重新生成四款动作、待机图和小雪妖随机动画。
 
 ```sh
 Tools/WinterPickup/bake-desktop.sh
 Tools/WinterWalk/bake-desktop.sh
 Tools/WinterSnowball/bake-desktop.sh
 Tools/WinterSnowman/bake-desktop.sh
+Tools/WinterSpirit/bake-desktop.sh
 ./build.sh --pet-only
 bash scripts/TestSeasonalActions.sh
 swiftc -O Sources/MotionFrames.swift Tools/WatermelonGuard/ExportTransparent.swift -o /tmp/ExportSnowball
@@ -65,7 +70,7 @@ swiftc -O Sources/MotionFrames.swift Tools/WatermelonGuard/ExportTransparent.swi
 
 ## 冬装第 4 款 · 一起堆雪猫
 
-右键夏目，选择「选择季节 → 冬」，再点「冬季动作 → 4 · 一起堆雪猫」。也可以从第 3 款点夏目切到第 4 款。夏目和猫咪老师给雪猫系上灰蓝围巾，装好眼睛，猫咪老师开心地举起双爪。
+右键夏目，选择「选择季节 → 冬」，再点「冬季动作 → 4 · 一起堆雪猫」。也可以从第 3 款点夏目切到第 4 款。夏目和猫咪老师给雪猫系上蓝灰格纹围巾，装好眼睛，猫咪老师开心地举起双爪。
 
 [动作预览图](../动作试片/一起堆雪猫/动作预览.png) · [透明 MOV](../动作试片/一起堆雪猫/一起堆雪猫-透明桌宠.mov) · [待机图](../Assets/Looks/winter-4.png) · [原声视频](../动作试片/一起堆雪猫/素材/natsume_snowman_v2.mp4)
 
@@ -83,7 +88,7 @@ swiftc -O Sources/MotionFrames.swift Tools/WatermelonGuard/ExportTransparent.swi
 
 ## 冬装第 1 款 · 抱猫取暖
 
-右键夏目，选择「选择季节 → 冬」，再点「冬季动作 → 1 · 抱猫取暖」。夏目弯下腰，把脚边的猫咪老师抱进怀里。两人裹紧灰蓝围巾，呼出一团团白气。
+右键夏目，选择「选择季节 → 冬」，再点「冬季动作 → 1 · 抱猫取暖」。夏目弯下腰，把脚边的猫咪老师抱进怀里。两人裹紧蓝灰格纹围巾，呼出一团团白气。
 
 [动作预览图](../动作试片/抱起猫咪老师/动作预览.png) · [透明 MOV](../动作试片/抱起猫咪老师/抱起猫咪老师-透明桌宠.mov) · [原声视频](../动作试片/抱起猫咪老师/素材/natsume_pickup_v1.mp4)
 

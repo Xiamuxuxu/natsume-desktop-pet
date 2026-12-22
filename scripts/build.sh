@@ -70,8 +70,8 @@ cat > "$APP/Contents/Info.plist" <<'PLIST'
 <key>CFBundleExecutable</key><string>Natsume</string>
 <key>CFBundleIdentifier</key><string>local.natsume.desktoppet</string>
 <key>CFBundleName</key><string>夏目桌宠</string>
-<key>CFBundleVersion</key><string>89</string>
-<key>CFBundleShortVersionString</key><string>0.89</string>
+<key>CFBundleVersion</key><string>93</string>
+<key>CFBundleShortVersionString</key><string>0.93</string>
 <key>NSMicrophoneUsageDescription</key><string>按你的选择听一句或连续听取语音。连续语音中可说「结束」或点「现在关麦」关闭麦克风。</string>
 <key>NSAppleEventsUsageDescription</key><string>在你要求关闭文件夹时，请访达关上匹配的文件夹窗口。</string>
 <key>NSDesktopFolderUsageDescription</key><string>夏目按你说出的名称查找桌面上的文件、文件夹和快捷方式。</string>

@@ -142,8 +142,11 @@ static float vapour(int frame,int x,int y){
     return max({mist(a,frame,u,v,1),mist(b,frame,u,v,-1),mist(c,frame,u,v,1),mist(d,frame,u,v,-1)});
 }
 #include "../Winter/Coat.hpp"
+#include "../Winter/Loafers.hpp"
 static void render(int frame){
-    const auto coat=tailoring::pose(1,frame);
+    const tailoring::Loafers shoes(1,frame);
+    tailoring::weave.update(true,1.f);
+    tailoring::prepareFront(1,frame);
     const auto cat=pose(frame);
     flood(cat);
     for(int y=0;y<h;y++){
@@ -171,7 +174,18 @@ static void render(int frame){
                     }
                 }
                 // Remove the white backing before area averaging to 2x desktop size.
-                if(alpha>=240)tailoring::shade(1,coat,sx,sy,r,g,b);
+                if(alpha>=240)tailoring::shade(1,sx,sy,r,g,b);
+                // The pale red seen through the last breath is too dilute
+                // for the wool mask. Cool that tint without drawing yarn
+                // on the vapour, or changing the warm skin above the scarf.
+                if(shoulder && g>105 && r>g && g-b<14){
+                    float fog=tailoring::smooth((14.f-g+b)/8)*tailoring::smooth((g-105.f)/40);
+                    float tint=(r-g)*fog;
+                    r=uint8_t(r-.89f*tint+.5f);
+                    g=uint8_t(g+.21f*tint+.5f);
+                    b=uint8_t(min(255.f,b+.44f*tint+.5f));
+                }
+                if(alpha>0)shoes.draw(sx,sy,r,g,b,alpha);
                 rgba[0]+=max(0,r+alpha-255);
                 rgba[1]+=max(0,g+alpha-255);
                 rgba[2]+=max(0,b+alpha-255);
@@ -179,6 +193,16 @@ static void render(int frame){
             }
             for(int k=0;k<4;k++)tile[y][x][k]=(rgba[k]+2)/4;
         }
+    }
+    // Remove isolated remnants of the old boot trim only in the cuff band.
+    for(int y=368;y<414;y++)for(int x=100;x<237;x++){
+        if(!tile[y][x][3])continue;
+        bool attached=false;
+        for(int j=y-1;j<=y+1;j++)
+            for(int i=x-2;i<=x+2;i++)
+                if(tile[j][i][3]>96 && tile[j][i+1][3]>96 && tile[j][i+2][3]>96)
+                    attached=true;
+        if(!attached)tile[y][x]={};
     }
 }
 int main(int argc,char**argv){

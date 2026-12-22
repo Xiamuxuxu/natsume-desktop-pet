@@ -426,6 +426,23 @@ import AppKit
         print("PASS watermelon 1026 frames, alpha, anchors, 4 looks × 3 sizes, cat, drag, click, season, cooldown, reduce motion")
     }
 
+    // Sample the visible ivory knit between the two lapels. These points
+    // avoid the mittens, the scarf and the cat in each selected pose.
+    static func checkOpenCoat(_ frames: MotionFrames, _ t: Int, _ x: Int, _ y: Int) {
+        let image = frames.image(at: t)!
+        let data = image.dataProvider!.data!
+        let bytes = CFDataGetBytePtr(data)!
+        var knit = 0
+        for row in (y-5)...(y+5) {
+            for col in (x-5)...(x+5) {
+                let offset = row * image.bytesPerRow + col * 4
+                if bytes[offset] > 201 && bytes[offset+1] > 185 &&
+                    Int(bytes[offset]) - Int(bytes[offset+2]) > 15 { knit += 1 }
+            }
+        }
+        precondition(knit >= 90, "Missing ivory sweater at frame \(t), (\(x), \(y))")
+    }
+
     @MainActor static func winterLook(_ index: Int) {
         let box = NSRect(origin: .zero, size: PetView.desktopSize)
         let window = NSWindow(contentRect: box, styleMask: .borderless, backing: .buffered, defer: false)
@@ -446,6 +463,20 @@ import AppKit
         precondition(pet.story == nil && actor.film == film && SeasonalStory(film) == nil)
         precondition(film.frameCount == 193 && film.frameRate == 24)
         let frames = MotionFrames(film)!
+        switch film {
+        case .pickup:
+            checkOpenCoat(frames, 0, 186, 289)
+            checkOpenCoat(frames, 26, 196, 277)
+        case .winterWalk:
+            checkOpenCoat(frames, 0, 196, 286)
+            checkOpenCoat(frames, 76, 196, 286)
+        case .snowball:
+            checkOpenCoat(frames, 0, 216, 257)
+        case .snowman:
+            checkOpenCoat(frames, 0, 140, 181)
+            checkOpenCoat(frames, 155, 135, 208)
+        default: preconditionFailure("Unexpected winter look")
+        }
         for i in 0..<film.frameCount {
             autoreleasepool {
                 precondition(frames.image(at: i) != nil)
@@ -566,6 +597,7 @@ import AppKit
         let scene = SeasonalStory(.winterSpirit)!
         let rect = CGRect(x:0,y:0,width:360,height:480)
         let frames = MotionFrames(.winterSpirit)!
+        checkOpenCoat(frames, 0, 187, 283)
         let duration = 217.0 / 24
         precondition(MotionFilm.winterSpirit.frameRate == 24 && MotionFilm.winterSpirit.frameCount == 217)
         precondition(SeasonalStory.duration(for: .winterSpirit) == duration)
