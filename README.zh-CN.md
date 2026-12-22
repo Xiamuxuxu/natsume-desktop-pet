@@ -16,7 +16,7 @@
 ## 环境要求
 
 - macOS，安装 Xcode 或命令行工具，包含 Swift、Clang 和 macOS SDK。已在搭载 Apple 芯片的 macOS 27 上测试。
-- Git 和 [Git LFS](https://git-lfs.com/)。请先登录有权访问此私有仓库的 GitHub 账号。
+- Git 和 [Git LFS](https://git-lfs.com/)，用于下载项目和动画素材。
 
 ## 快速开始
 

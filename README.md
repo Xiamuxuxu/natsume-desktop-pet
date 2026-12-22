@@ -16,7 +16,7 @@ Natsume and Nyanko-sensei live in a corner of your Mac. They watch cherry blosso
 ## Requirements
 
 - macOS with Swift, Clang and the macOS SDK from Xcode or Command Line Tools. Tested on Apple silicon with macOS 27.
-- Git and [Git LFS](https://git-lfs.com/), plus access to this private repository.
+- Git and [Git LFS](https://git-lfs.com/) for the animation files.
 
 ## Quick start
 
