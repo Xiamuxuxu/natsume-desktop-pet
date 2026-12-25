@@ -14,7 +14,7 @@ cp -R "$cache/Scenery" "$resources/"
 clang -O3 -c Sources/Raster/SpringMotion.c -o "$cache/SpringMotion.o"
 clang -O3 -c Sources/Raster/PetWarp.c -o "$cache/PetWarp.o"
 swiftc -O -D SPRING_TRIAL -module-cache-path /tmp/natsume-swift-cache -import-objc-header Sources/Raster/PetWarp.h \
-    Sources/{Natsume,PetMotion,AcornSwap,SummerSequence,SummerActor,MotionFrames,WatermelonGuard,Season,SeasonalActions,SeasonalDrift,EyeMotion,EyePair,CatZone,IdleAnimation,IdleTiming,SpritePlay,Spring*,Rest*}.swift \
+    Sources/{Natsume,PetAssets,PetMotion,AcornSwap,SummerSequence,SummerActor,MotionFrames,SeasonalStory,Season,SeasonalActions,SeasonalDrift,EyeMotion,EyePair,CatZone,IdleAnimation,IdleTiming,SpritePlay,Spring*,Rest*}.swift \
     Tools/SpringTrial.swift "$cache/PetWarp.o" "$cache/SpringMotion.o" -o "$app/Contents/MacOS/SpringTrial"
 cat > "$app/Contents/Info.plist" <<'PLIST'
 <?xml version="1.0" encoding="UTF-8"?>

@@ -49,6 +49,15 @@ private final class ScriptedVoice: VoiceListening {
         _ = NSApplication.shared
         UserDefaults.standard.set("winter",forKey:"outfitSeason")
         UserDefaults.standard.set(false,forKey:"idleSpringStroll")
+        // Move only the disposable copy made by TestVoiceSession.sh.
+        let original = Bundle.main.bundleURL
+        let directory = original.deletingLastPathComponent()
+        precondition(directory.lastPathComponent.hasPrefix("natsume-test-voice."))
+        let moved = directory.appendingPathComponent("Moved.app")
+        let files = FileManager.default
+        let winter = original.appendingPathComponent("Contents/Resources/Looks/winter-2.png")
+        let savedWinter = directory.appendingPathComponent("winter-2.png")
+        try files.moveItem(at: winter, to: savedWinter)
         let app = AppDelegate(), input = ScriptedVoice()
         app.makeListener = { input }
         app.applicationDidFinishLaunching(Notification(name:NSApplication.didFinishLaunchingNotification))
@@ -59,6 +68,41 @@ private final class ScriptedVoice: VoiceListening {
             let item = source.item(withTitle:title)!
             precondition(!item.isHidden && NSApp.sendAction(item.action!, to:item.target, from:item))
         }
+        precondition(pet.season == .spring && other.item(withTitle: "春季动作") != nil)
+        precondition(UserDefaults.standard.string(forKey: "outfitSeason") == "winter")
+        try files.moveItem(at: savedWinter, to: winter)
+        select("冬季造型", from: menu.item(withTitle: "四季衣橱")!.submenu!)
+        precondition(pet.season == .winter)
+        try files.moveItem(at: original, to: moved)
+        do {
+            defer { try! files.moveItem(at: moved, to: original) }
+            let picker = other.item(withTitle: "选择季节")!.submenu!
+            let looks = moved.appendingPathComponent("Contents/Resources/Looks")
+            let summer = looks.appendingPathComponent("summer-4.png")
+            let backup = directory.appendingPathComponent("summer-4.png")
+            try files.moveItem(at: summer, to: backup)
+            let current = pet.lookIndex
+            select("夏季造型", from: picker)
+            precondition(pet.season == .winter && pet.lookIndex == current)
+            precondition(UserDefaults.standard.string(forKey: "outfitSeason") == "winter")
+            precondition(picker.item(withTitle: "冬季造型")?.state == .on)
+            precondition(other.item(withTitle: "冬季动作") != nil && !pet.bubble.isHidden)
+            try files.moveItem(at: backup, to: summer)
+            for season in [Season.spring, .summer, .autumn, .winter] {
+                select("\(season.title)季造型", from: picker)
+                precondition(pet.season == season)
+                precondition(UserDefaults.standard.string(forKey: "outfitSeason") == season.rawValue)
+                precondition(menu.item(withTitle: "\(season.title)季动作") != nil)
+                precondition(pet.actions?.choices.count == 5)
+                if season == .spring && !NSWorkspace.shared.accessibilityDisplayShouldReduceMotion {
+                    pet.playStroll()
+                    pet.advanceSeasonalAction(at: ProcessInfo.processInfo.systemUptime + 5, free: false, reduced: false)
+                    precondition(pet.stroll?.active == true && pet.stroll!.index > 20)
+                }
+            }
+            precondition(MotionFrames(.winterWalk, bundle: PetAssetDirectory.bundle)?.image(at: 80) != nil)
+        }
+        print("PASS startup fallback, live bundle move, missing outfit rollback, retry, season menus, walk and winter frames")
         func awaitInput(_ live:Bool) async throws {
             for _ in 0..<500 {
                 if (input.send != nil) == live && pet.voiceBusy == live { return }

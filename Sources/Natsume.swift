@@ -38,8 +38,8 @@ final class PetView: NSView {
         }
         return SeasonalStory.rect(for: lookIndex, in: motion.imageRect, sweep: season == .autumn)
     }
-    private lazy var springSprites = SpringSprites(bundle: .main)
-    private lazy var springDrawing = SpringDrawing(bundle: .main)
+    private lazy var springSprites = SpringSprites(bundle: PetAssetDirectory.bundle)
+    private lazy var springDrawing = SpringDrawing(bundle: PetAssetDirectory.bundle)
     private var previewRenderer: (any SpringRenderer)?
     // Sheet art is a separate preview. It must never replace one of
     // the four original portraits just because the selected index is 3.
@@ -53,7 +53,9 @@ final class PetView: NSView {
     private var playingAction: Bool { story != nil || portrait != nil || stroll?.active == true }
     // The separate spring trial only plays the outfit under test.
     var singleLookTrial = false
-    private var actionPress: PetMotion.Target?
+    private var pressTarget: PetMotion.Target?
+    private var pressedLook = 0
+    private var releasedSince: TimeInterval?
     private var strollHome: NSRect?
     private var strollOffset: CGFloat = 0
     private var canvas: NSRect {
@@ -72,7 +74,6 @@ final class PetView: NSView {
     var windowOrigin = NSPoint.zero
     var dragged = false
     private var wokeOnPress = false
-    private var pressedCat = false
     var onUninstallRequest: (() -> Void)?
     private let holdDuration: TimeInterval = 1.5
     private var holdStart: TimeInterval?
@@ -140,7 +141,7 @@ final class PetView: NSView {
         let ignore: Bool
         if clickThrough {
             ignore = true
-        } else if holdStart != nil || dragged || actionPress != nil {
+        } else if pressTarget != nil {
             ignore = false
         } else {
             let point = pointer ?? convert(window.mouseLocationOutsideOfEventStream, from: nil)
@@ -253,7 +254,18 @@ final class PetView: NSView {
 
     private func animateFrame(at now: TimeInterval = ProcessInfo.processInfo.systemUptime) {
         guard let window, window.occlusionState.contains(.visible) else { return }
-        if holdStart != nil { motion.noteInteraction(at: now) }
+        if pressTarget != nil && NSEvent.pressedMouseButtons & 1 == 0 {
+            // A system gesture can consume mouseUp. Do not leave the
+            // transparent window capturing clicks or blocking idle actions.
+            if let releasedSince {
+                if now - releasedSince > 0.25 { cancelPointerInteraction() }
+            } else {
+                releasedSince = now
+            }
+        } else {
+            releasedSince = nil
+        }
+        if pressTarget != nil { motion.noteInteraction(at: now) }
         let free = spritePlay == nil && holdStart == nil && !dragged && NSEvent.pressedMouseButtons == 0
         advanceSeasonalAction(at: now, free: free, reduced: NSWorkspace.shared.accessibilityDisplayShouldReduceMotion)
         if story != nil {
@@ -333,35 +345,48 @@ final class PetView: NSView {
 
     deinit { animationTimer?.invalidate(); spriteLink?.invalidate(); holdTimer?.invalidate() }
     required init?(coder: NSCoder) { fatalError() }
-    func wear(_ newSeason: Season) {
+    @discardableResult
+    func wear(_ newSeason: Season) -> Bool {
+        if season == newSeason {
+            stopSeasonalAction(returnHome: true)
+            endSpritePreview()
+            hideBubble()
+            if automaticActions && !singleLookTrial { actions?.requestFirstAction() }
+            return true
+        }
+
+        // Validate the complete wardrobe before stopping playback or replacing
+        // any slots. The indexes also select the hit maps and motion tracks.
+        let bundle = PetAssetDirectory.bundle
+        // Bundle.url(forResource:) can cache a miss even after the file returns.
+        guard let root = bundle.resourceURL else { return false }
+        var nextLooks = [NSImage]()
+        var nextCats = [NSImage?]()
+        for index in 1...4 {
+            let name = "\(newSeason.rawValue)-\(index)"
+            let url = root.appendingPathComponent("Looks/\(name).png")
+            guard let image = NSImage(contentsOf: url), image.size.width > 0, image.size.height > 0,
+                  image.cgImage(forProposedRect: nil, context: nil, hints: nil) != nil else {
+                NSLog("无法读取桌宠造型 %@", name)
+                return false
+            }
+            nextLooks.append(image)
+            nextCats.append(NSImage(contentsOf: root.appendingPathComponent("Cats/\(name).png")))
+        }
         stopSeasonalAction(returnHome: true)
         endSpritePreview()
         hideBubble()
-        if season == newSeason {
-            if automaticActions && !singleLookTrial { actions?.requestFirstAction() }
-            return
-        }
-        func load(_ name: String, in directory: String? = nil) -> NSImage {
-            guard let url = Bundle.main.url(forResource: name, withExtension: "png", subdirectory: directory),
-                  let image = NSImage(contentsOf: url) else {
-                preconditionFailure("找不到桌宠动作图：\(name)")
-            }
-            return image
-        }
-        looks = (1...4).map { load("\(newSeason.rawValue)-\($0)", in: "Looks") }
-        catLayers = (1...4).map { index in
-            Bundle.main.url(forResource: "\(newSeason.rawValue)-\(index)", withExtension: "png",
-                            subdirectory: "Cats").flatMap { NSImage(contentsOf: $0) }
-        }
+        looks = nextLooks
+        catLayers = nextCats
         let saved = UserDefaults.standard.integer(forKey: "lastLook.\(newSeason.rawValue)")
         lookIndex = looks.indices.contains(saved) ? saved : 0
         season = newSeason
         if newSeason != .summer { summerTracks.removeAll() }
         scene = switch newSeason {
         case .spring: nil
-        case .summer: SeasonalStory(.watermelon)
-        case .autumn: SeasonalStory(.sweep)
-        case .winter: SeasonalStory(.winterSpirit)
+        case .summer: SeasonalStory(.watermelon, bundle: bundle)
+        case .autumn: SeasonalStory(.sweep, bundle: bundle)
+        case .winter: SeasonalStory(.winterSpirit, bundle: bundle)
         }
         actions = SeasonalActions(season: newSeason, hasStroll: stroll != nil,
                                   hasWatermelon: scene?.kind == .watermelon, hasSweep: scene?.kind == .sweep,
@@ -377,6 +402,7 @@ final class PetView: NSView {
             motion.inviteCat()
             configureAnimationTimer()
         }
+        return true
     }
 
     override func acceptsFirstMouse(for event: NSEvent?) -> Bool { true }
@@ -428,7 +454,7 @@ final class PetView: NSView {
                        idleAnimation: IdleAnimation.bySprite[key],
                        springLook: season == .spring ? SpringLook(rawValue: lookIndex) : nil,
                        summer: season == .summer ? summerTracks[lookIndex] : nil,
-                       film: film)
+                       film: film, bundle: PetAssetDirectory.bundle)
     }
 
     private func syncSprite() {
@@ -694,10 +720,14 @@ final class PetView: NSView {
         cancelHold()
         downPoint = window.convertPoint(toScreen: event.locationInWindow)
         dragged = false
-        actionPress = playingAction ? hit : nil
+        // A moving character can leave the pointer before mouseUp, and
+        // stopping a temporary portrait restores a different outfit.
+        releasedSince = nil
+        pressTarget = hit
+        pressedLook = (portrait?.opacity ?? 0) >= 0.5 ? (portrait?.look ?? lookIndex) : lookIndex
         spritePointerDown = spritePlay != nil
-        pressedCat = hit == .cat
-        wokeOnPress = actionPress == nil && (spritePlay.map { $0.action == .nap } ?? motion.isSleeping)
+        wokeOnPress = !playingAction && (spritePlay.map { $0.action == .nap } ?? motion.isSleeping)
+        updateMouseHandling()
         stopSeasonalAction()
         windowOrigin = window.frame.origin
         motion.noteInteraction()
@@ -720,6 +750,7 @@ final class PetView: NSView {
     }
     override func mouseDragged(with event: NSEvent) {
         guard let window, holdStart != nil || dragged else { return }
+        releasedSince = nil
         let current = window.convertPoint(toScreen: event.locationInWindow)
         let dx = current.x - downPoint.x
         let dy = current.y - downPoint.y
@@ -730,26 +761,35 @@ final class PetView: NSView {
         }
         guard dragged else { return }
         motion.noteInteraction()
-        window.setFrameOrigin(NSPoint(x: windowOrigin.x + dx, y: windowOrigin.y + dy))
-    }
-    override func mouseUp(with event: NSEvent) {
-        defer {
-            actionPress = nil
-            spritePointerDown = false
-            dragged = false
-            updateMouseHandling()
+        var origin = NSPoint(x: windowOrigin.x + dx, y: windowOrigin.y + dy)
+        // Keep the character reachable even when the scene has wide clear margins.
+        if let screen = NSScreen.screens.first(where: { $0.frame.contains(current) }) ?? window.screen ?? NSScreen.main {
+            let visible = screen.visibleFrame
+            let actor = convert(canvas, to: nil)
+            origin.x = min(visible.maxX - actor.maxX, max(visible.minX - actor.minX, origin.x))
+            origin.y = min(visible.maxY - actor.maxY, max(visible.minY - actor.minY, origin.y))
         }
-        let pressedPet = holdStart != nil
+        window.setFrameOrigin(origin)
+    }
+    func cancelPointerInteraction() {
+        cancelHold()
+        pressTarget = nil
+        spritePointerDown = false
+        dragged = false
+        updateMouseHandling()
+    }
+
+    override func mouseUp(with event: NSEvent) {
+        defer { cancelPointerInteraction() }
+        guard let target = pressTarget, holdStart != nil, !dragged, let season else { return }
         let held = onUninstallRequest != nil && (showingHoldHint || (holdStart.map { event.timestamp - $0 >= holdDuration } ?? false))
         cancelHold()
-        guard pressedPet, !dragged, let season else { return }
         if held {
             onUninstallRequest?()
             return
         }
         let point = convert(event.locationInWindow, from: nil)
-        let target = actionPress ?? (pressedCat ? .cat : hitTarget(at: point))
-        if target != .background && (wokeOnPress || spritePlay?.action == .nap) {
+        if wokeOnPress || spritePlay?.action == .nap {
             spritePlay?.wake()
             showBubble("嗯？我醒了。")
             return
@@ -768,7 +808,7 @@ final class PetView: NSView {
         case .natsume: break
         }
         if spritePlay != nil { endSpritePreview(); return }
-        lookIndex = (lookIndex + 1) % looks.count
+        lookIndex = (pressedLook + 1) % looks.count
         UserDefaults.standard.set(lookIndex, forKey: "lastLook.\(season.rawValue)")
         greet()
         if season == .spring || season == .summer || motion.film != nil {
@@ -887,16 +927,21 @@ final class PetView: NSView {
         UserDefaults.standard.string(forKey: outfitKey).flatMap(Season.init(rawValue:))
     }
 
-    @objc private func refreshOutfit() { applyOutfit(explicit: false) }
+    @objc private func refreshOutfit() { applyOutfit(chosenSeason, explicit: false) }
 
-    private func applyOutfit(explicit: Bool) {
-        let selected = chosenSeason
+    private func applyOutfit(_ selected: Season?, explicit: Bool) {
         let season = selected ?? Season.forDate(Date())
         // Clock and wake notifications must not replay an unchanged season.
         let previous = pet.season
         if explicit || previous != season {
-            pet.wear(season)
+            guard pet.wear(season) else {
+                pet.reportVoice("\(season.title)季造型读取失败，已保留当前造型。")
+                return
+            }
             if PetView.wide(previous) != PetView.wide(season) { resizePet(from: previous) }
+        }
+        if explicit {
+            UserDefaults.standard.set(selected?.rawValue, forKey: outfitKey)
         }
         refreshActionMenus(for: season)
         for item in seasonItems {
@@ -907,12 +952,7 @@ final class PetView: NSView {
     @objc private func selectOutfit(_ sender: NSMenuItem) {
         guard let value = sender.representedObject as? String else { return }
         pet.motion.noteInteraction()
-        if let season = Season(rawValue: value) {
-            UserDefaults.standard.set(season.rawValue, forKey: outfitKey)
-        } else {
-            UserDefaults.standard.removeObject(forKey: outfitKey)
-        }
-        applyOutfit(explicit: true)
+        applyOutfit(Season(rawValue: value), explicit: true)
     }
 
     private func addSeasonPicker(to parent: NSMenu, title: String) {
@@ -1218,7 +1258,17 @@ final class PetView: NSView {
         let petMenu = NSMenu()
         populateMenu(petMenu, seasonTitle: "选择季节")
         pet.menu = petMenu
-        pet.wear(initialSeason)
+        if !pet.wear(initialSeason) {
+            guard let fallback = Season.allCases.first(where: { $0 != initialSeason && pet.wear($0) }) else {
+                let alert = NSAlert()
+                alert.messageText = "无法读取夏目的四季造型"
+                alert.informativeText = "请检查应用是否完整，或重新构建夏目桌宠后再打开。"
+                alert.runModal()
+                NSApp.terminate(nil)
+                return
+            }
+            if PetView.wide(initialSeason) != PetView.wide(fallback) { resizePet(from: initialSeason) }
+        }
         if CommandLine.arguments.contains("--show-apple-festival"), pet.season == .summer {
             pet.wearLook(2, remember: false)
         }
@@ -1261,7 +1311,12 @@ final class PetView: NSView {
         statusItem.button?.title = "夏目"
         statusItem.button?.toolTip = "夏目桌宠"
         populateMenu(statusMenu, seasonTitle: "四季衣橱")
-        refreshOutfit()
+        if let active = pet.season, active != initialSeason {
+            refreshActionMenus(for: active)
+            pet.reportVoice("\(initialSeason.title)季造型不可用，暂用\(active.title)季造型。")
+        } else {
+            refreshOutfit()
+        }
         for name in [Notification.Name.NSCalendarDayChanged, .NSSystemClockDidChange, .NSSystemTimeZoneDidChange] {
             NotificationCenter.default.addObserver(self, selector: #selector(refreshOutfit),
                                                    name: name, object: nil)
@@ -1357,7 +1412,10 @@ final class PetView: NSView {
         } else { pet.reportVoice("请选择应用或桌面项目，并填一个叫法。") }
     }
 
-    @objc private func suspendVoice() { stopVoice() }
+    @objc private func suspendVoice() {
+        pet.cancelPointerInteraction()
+        stopVoice()
+    }
 
     @objc private func didWake() {
         refreshOutfit()
@@ -1378,6 +1436,7 @@ final class PetView: NSView {
     }
 
     @objc private func hidePet() {
+        pet.cancelPointerInteraction()
         stopVoice()
         pet.haltSpriteWalking()
         cornerShortcut = nil

@@ -88,7 +88,7 @@ final class PetMotion {
     func display(_ artwork: NSImage, in rect: NSRect, cat: CatZone?, eyePair: EyePair, tailTip: UV?,
                  catArtwork: NSImage? = nil, idleAnimation: IdleAnimation? = nil,
                  springLook: SpringLook? = nil, summer: SummerSequence? = nil,
-                 film: MotionFilm? = nil) {
+                 film: MotionFilm? = nil, bundle: Bundle? = nil) {
         let changedArtwork = image !== artwork
         let sameResolution = imageRect.size == rect.size
         imageRect = rect
@@ -100,7 +100,7 @@ final class PetMotion {
         outfitAge = nil
         summerPose = nil
         filmWeight = 0
-        filmFrames = self.film.flatMap { MotionFrames($0, bundle: summer?.bundle ?? .main) }
+        filmFrames = self.film.flatMap { MotionFrames($0, bundle: bundle ?? summer?.bundle ?? .main) }
         if changedArtwork { springFrame = nil; breeze = 0; patLookUp = 0 }
         // Dedicated sequences replace the generic patches on this outfit.
         idle = outfitDuration == nil ? (springLook?.animation ?? idleAnimation) : nil

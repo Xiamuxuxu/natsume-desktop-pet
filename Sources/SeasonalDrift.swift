@@ -6,18 +6,19 @@ struct SeasonalDrift {
     private let start = ProcessInfo.processInfo.systemUptime
 
     init() {
-        func image(_ name: String) -> NSImage {
-            guard let url = Bundle.main.url(forResource: name, withExtension: "png", subdirectory: "Scenery"),
-                  let image = NSImage(contentsOf: url) else { preconditionFailure("找不到季节素材：\(name)") }
-            return image
+        func images(_ names: [String]) -> [NSImage] {
+            names.compactMap { name in
+                guard let url = Bundle.main.url(forResource: name, withExtension: "png", subdirectory: "Scenery"),
+                      let image = NSImage(contentsOf: url), image.isValid else { return nil }
+                return image
+            }
         }
-        let petal = image("petal"), flake = image("snowflake"), snow = image("snow")
-        art = [.spring: [petal, petal, image("blossom")], .summer: [image("green-leaf")],
-               .autumn: [image("maple"), image("ginkgo")], .winter: [flake, snow, snow]]
+        art = [.spring: images(["petal", "petal", "blossom"]), .summer: images(["green-leaf"]),
+               .autumn: images(["maple", "ginkgo"]), .winter: images(["snowflake", "snow", "snow"])]
     }
 
     func draw(_ season: Season, in bounds: CGRect, at time: TimeInterval, reducedMotion: Bool, wind: Float = 0) {
-        guard let context = NSGraphicsContext.current?.cgContext, let shapes = art[season] else { return }
+        guard let context = NSGraphicsContext.current?.cgContext, let shapes = art[season], !shapes.isEmpty else { return }
         let elapsed = reducedMotion ? 0 : max(0, time - start)
         let isSnow = season == .winter, isBreeze = season == .summer
         let count = isSnow ? 9 : (isBreeze ? 4 : 6)

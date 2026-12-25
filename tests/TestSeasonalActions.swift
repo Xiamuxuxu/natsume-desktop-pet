@@ -909,10 +909,74 @@ import AppKit
         print("PASS",film.rawValue,film.frameCount,"frames, three sizes, transparency, replay, end, clicks, seasonal switch")
     }
 
+    @MainActor static func movingPet() {
+        let box = NSRect(origin: .zero, size: PetView.desktopSize)
+        let window = NSWindow(contentRect: box, styleMask: .borderless, backing: .buffered, defer: false)
+        let pet = PetView(frame: box)
+        window.contentView = pet
+        window.center()
+        pet.setAutomaticActions(false)
+        precondition(pet.wear(.winter))
+        pet.wearLook(0)
+        func mouse(_ type: NSEvent.EventType, at point: CGPoint) -> NSEvent {
+            NSEvent.mouseEvent(with: type, location: pet.convert(point, to: nil), modifierFlags: [],
+                timestamp: ProcessInfo.processInfo.systemUptime, windowNumber: window.windowNumber,
+                context: nil, eventNumber: 1, clickCount: 1, pressure: 1)!
+        }
+        func person(_ actor: PetMotion) -> CGPoint {
+            for y in stride(from: 60, to: 210, by: 2) {
+                for x in stride(from: 20, to: 160, by: 2) {
+                    let p = CGPoint(x: x, y: y)
+                    if actor.target(at: p) == .natsume { return p }
+                }
+            }
+            preconditionFailure("No clickable character")
+        }
+        let head = person(pet.motion)
+        pet.mouseDown(with: mouse(.leftMouseDown, at: head))
+        precondition(!window.ignoresMouseEvents)
+        let above = CGPoint(x: head.x, y: head.y - 5)
+        precondition(pet.motion.target(at: above) == .background)
+        pet.mouseUp(with: mouse(.leftMouseUp, at: above))
+        precondition(pet.lookIndex == 1)
+        pet.hideBubble()
+        let next = person(pet.motion)
+        pet.mouseDown(with: mouse(.leftMouseDown, at: next))
+        pet.mouseDragged(with: mouse(.leftMouseDragged, at: CGPoint(x: -9999, y: 9999)))
+        precondition(pet.dragged && !window.ignoresMouseEvents)
+        precondition(NSScreen.screens.contains { $0.visibleFrame.insetBy(dx: -1, dy: -1).contains(window.frame) })
+        pet.cancelPointerInteraction()
+        pet.mouseUp(with: mouse(.leftMouseUp, at: next))
+        precondition(!pet.dragged && pet.lookIndex == 1)
+        pet.clickThrough = true
+        pet.mouseDown(with: mouse(.leftMouseDown, at: next))
+        pet.mouseUp(with: mouse(.leftMouseUp, at: next))
+        precondition(window.ignoresMouseEvents && pet.lookIndex == 1)
+        pet.clickThrough = false
+        if !NSWorkspace.shared.accessibilityDisplayShouldReduceMotion {
+            // One shuffle contains each of the four looks. Click a temporary
+            // portrait different from the saved one, after its fade-in.
+            for _ in 0..<5 {
+                pet.playRandomNow()
+                if let portrait = pet.portrait, portrait.look != pet.lookIndex {
+                    pet.advanceSeasonalAction(at: ProcessInfo.processInfo.systemUptime + 1, free: false, reduced: false)
+                    let p = person(portrait.motion)
+                    pet.mouseDown(with: mouse(.leftMouseDown, at: p))
+                    pet.mouseUp(with: mouse(.leftMouseUp, at: p))
+                    precondition(pet.lookIndex == (portrait.look + 1) % 4)
+                    print("PASS moving target, visible outfit, drag bounds, interrupted drag and click-through")
+                    return
+                }
+            }
+            preconditionFailure("No temporary winter look")
+        }
+    }
+
     @MainActor static func main() {
         timing()
         precondition(Bundle.main.bundleIdentifier == "local.natsume.test.seasonal")
         _ = NSApplication.shared
+        movingPet()
         autumnFilm(0)
         autumnFilm(1)
         autumnFilm(2)

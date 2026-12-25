@@ -4,7 +4,7 @@ import ImageIO
 // The decode queue owns the PNG cache. Publishing an immutable source
 // bitmap never requires an AppKit call or a file read on the display link.
 private final class StrollSources: @unchecked Sendable {
-    let folder: URL
+    private let folder: PetAssetDirectory
     let poses: [StrollPose]
     private let queue = DispatchQueue(label:"local.natsume.stroll.decode",qos:.userInitiated)
     private let lock = NSLock()
@@ -15,7 +15,7 @@ private final class StrollSources: @unchecked Sendable {
     private var misses = 0
 
     init(_ folder: URL, poses: [StrollPose]) {
-        self.folder = folder
+        self.folder = PetAssetDirectory(folder)
         self.poses = poses
         prepare(0)
     }
@@ -57,7 +57,7 @@ private final class StrollSources: @unchecked Sendable {
     }
 
     private func read(_ name: String) -> CGContext? {
-        let url = folder.appendingPathComponent(name)
+        let url = folder.url.appendingPathComponent(name)
         guard let source = CGImageSourceCreateWithURL(url as CFURL,nil),
               let image = CGImageSourceCreateImageAtIndex(source,0,nil),
               image.width == 450 && image.height == 580,
